@@ -51,7 +51,7 @@
     .nav-links a:hover:after{right:0}
     .menu-toggle{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:#15120d;color:var(--gold-light);cursor:pointer}
     .hero{overflow:hidden;background:#050403}
-    .hero-image{position:relative;width:100%;max-width:1600px;margin-inline:auto}
+    .hero-image{position:relative;width:100%;max-width:1213px;margin-inline:auto}
     .hero-image>img{width:100%;height:auto}
     .hero-booking-hotspot{position:absolute;left:12.7%;top:78.5%;width:28.5%;height:12%;border-radius:999px}
     .hero-booking-hotspot:hover{background:rgba(255,205,100,.06);outline:1px solid rgba(255,211,119,.7);outline-offset:-2px}
@@ -60,9 +60,9 @@
     .hero-under p{margin:0;color:var(--muted);font-size:.92rem}
     .hero-under strong{color:var(--text)}
     .services{background:radial-gradient(ellipse at 50% 0,rgba(173,113,24,.12),transparent 58%),#090807}
-    .service-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.9fr);gap:26px;align-items:center}
+    .service-layout{display:grid;grid-template-columns:minmax(0,730px) minmax(0,438px);gap:26px;align-items:start;justify-content:center}
     .art-frame{position:relative;overflow:hidden;border:1px solid rgba(218,166,72,.28);border-radius:17px;background:#0b0906;box-shadow:0 18px 55px rgba(0,0,0,.4)}
-    .art-frame>img{width:100%;height:auto}
+    .art-frame>img{display:block;width:100%;height:auto;max-width:100%;image-rendering:auto}
     .service-hotspot{position:absolute;top:32%;height:63%;width:24%;border-radius:12px}
     .service-hotspot:nth-of-type(1){left:2%}
     .service-hotspot:nth-of-type(2){left:26.5%}
@@ -70,20 +70,20 @@
     .service-hotspot:nth-of-type(4){left:75.5%}
     .art-hotspot:hover{background:rgba(255,205,100,.06);outline:1px solid rgba(255,211,119,.7);outline-offset:-2px}
     .service-note{margin:14px 0 0;text-align:center;color:var(--muted);font-size:.82rem}
-    .course-frame{transition:transform .25s,border-color .25s}
+    .course-frame{width:100%;max-width:438px;justify-self:center;transition:transform .25s,border-color .25s}
     .course-frame:hover{transform:translateY(-4px);border-color:var(--gold)}
     .course-hotspot{position:absolute;left:56%;top:67%;width:39%;height:27%;border-radius:30px}
     .gallery{background:linear-gradient(180deg,#0e0c09,#080706)}
-    .gallery-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-    .gallery-frame,.testimonials-frame{border-radius:16px}
+    .gallery-layout{display:grid;grid-template-columns:minmax(0,655px) minmax(0,523px);gap:24px;align-items:start;justify-content:center}
+    .gallery-frame,.testimonials-frame{width:100%;border-radius:16px}
     .gallery-hotspot{position:absolute;left:70%;top:9%;width:28%;height:24%;border-radius:30px}
     .contact-section{padding:0 0 76px;background:#080706}
-    .benefits-frame{margin-bottom:24px;border-radius:14px}
-    .contact-frame{border:0;border-radius:18px;box-shadow:0 0 40px rgba(206,145,37,.12)}
+    .benefits-frame{width:100%;max-width:710px;margin:0 auto 24px;border-radius:14px}
+    .contact-frame{width:100%;max-width:508px;margin-inline:auto;border:0;border-radius:18px;box-shadow:0 0 40px rgba(206,145,37,.12)}
     .contact-hotspot{position:absolute;inset:3% 2%;border-radius:24px}
     .contact-cta{display:flex;justify-content:center;margin-top:24px}
     .site-footer{padding:0 0 26px;background:#050504}
-    .footer-frame{border-radius:0;border-left:0;border-right:0;box-shadow:none}
+    .footer-frame{width:100%;max-width:1213px;margin-inline:auto;border-radius:0;border-left:0;border-right:0;box-shadow:none}
     .footer-hotspot{position:absolute;right:5%;top:24%;width:10%;height:58%;border-radius:14px}
     .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:22px;color:#8e877a;font-size:.78rem}
     .footer-bottom a{color:var(--gold-light)}
@@ -163,7 +163,7 @@
         <div class="service-layout">
           <div>
             <div class="art-frame">
-              <img src="assets/04-servicos-cards.png" alt="Serviços da barbearia: cortes estilizados, pigmentação, luzes alinhadas e nevou" loading="lazy" decoding="async" decoding="async">
+              <img src="assets/04-servicos-cards.png" alt="Serviços da barbearia: cortes estilizados, pigmentação, luzes alinhadas e nevou" loading="lazy" decoding="async">
               <a class="service-hotspot art-hotspot" href="https://wa.me/5565999819129?text=Ol%C3%A1%2C%20Beni!%20Quero%20agendar%20um%20corte%20estilizado." target="_blank" rel="noopener noreferrer" aria-label="Agendar corte estilizado"></a>
               <a class="service-hotspot art-hotspot" href="https://wa.me/5565999819129?text=Ol%C3%A1%2C%20Beni!%20Tenho%20interesse%20em%20pigmenta%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" aria-label="Consultar pigmentação"></a>
               <a class="service-hotspot art-hotspot" href="https://wa.me/5565999819129?text=Ol%C3%A1%2C%20Beni!%20Quero%20saber%20sobre%20luzes%20alinhadas." target="_blank" rel="noopener noreferrer" aria-label="Consultar luzes alinhadas"></a>
