@@ -1,255 +1,55 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080706">
-  <meta name="description" content="Beni Du Corte Barbearia — cortes, pigmentação, luzes alinhadas e nevou. Conheça nosso trabalho e agende seu horário pelo WhatsApp.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Beni Du Corte | Barbearia">
-  <meta property="og:description" content="Mais que um corte, um estilo de vida. Agende pelo WhatsApp.">
-  <meta property="og:image" content="assets/03-banner-principal-hero.png">
-  <link rel="icon" type="image/png" href="assets/01-logo-referencia.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <title>Beni Du Corte | Barbearia</title>
-  <style>
-    :root{color-scheme:dark;--bg:#080706;--surface:#100e0b;--gold:#d49a2a;--gold-light:#ffdc83;--text:#f7f1e6;--muted:#b9b0a1;--line:rgba(222,169,72,.25);--content:1240px}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:88px}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-    body.menu-open{overflow:hidden}
-    img{display:block;max-width:100%;height:auto}
-    a{color:inherit;text-decoration:none}
-    button{font:inherit}
-    .container{width:min(var(--content),calc(100% - 48px));margin-inline:auto}
-    .gold-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-    .section{padding:76px 0}
-    .section-heading{max-width:680px;margin:0 auto 32px;text-align:center}
-    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold-light);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:26px;height:1px;background:var(--gold)}
-    h1,h2,h3,p{margin-top:0}
-    .section-heading h2{margin:10px 0 8px;font:600 clamp(2rem,4vw,3.1rem)/1.08 Oswald,sans-serif;letter-spacing:.025em;text-transform:uppercase}
-    .section-heading h2 span{color:var(--gold-light)}
-    .section-heading p{margin:0;color:var(--muted);font-size:.96rem}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:1px solid var(--gold);border-radius:999px;background:linear-gradient(135deg,#f3c66b,#b87918);color:#171006;font-size:.88rem;font-weight:800;letter-spacing:.02em;box-shadow:0 8px 28px rgba(199,137,34,.2);transition:transform .2s,filter .2s,box-shadow .2s}
-    .btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 12px 34px rgba(199,137,34,.3)}
-    .btn-outline{background:transparent;color:var(--gold-light);box-shadow:none}
-    .btn-outline:hover{background:rgba(212,154,42,.09);box-shadow:none}
-    .wa-icon{width:21px;height:21px;flex:none}
-    .skip-link{position:fixed;top:10px;left:10px;z-index:300;padding:10px 14px;transform:translateY(-160%);border-radius:8px;background:var(--gold-light);color:#160f04;font-weight:700}
-    .skip-link:focus{transform:translateY(0)}
-    .site-header{position:sticky;top:0;z-index:100;background:rgba(7,6,5,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
-    .nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{display:flex;align-items:center;flex:none}
-    .brand img{width:204px;height:64px;object-fit:contain;object-position:left center}
-    .nav-links{display:flex;align-items:center;gap:clamp(15px,2.4vw,31px)}
-    .nav-links a{position:relative;padding:10px 0;color:#eee8dd;font-size:.86rem;font-weight:600;transition:color .2s}
-    .nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:2px;background:var(--gold);transition:right .2s}
-    .nav-links a:hover{color:var(--gold-light)}
-    .nav-links a:hover:after{right:0}
-    .menu-toggle{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:#15120d;color:var(--gold-light);cursor:pointer}
-    .hero{overflow:hidden;background:#050403}
-    .hero-image{position:relative;width:100%;max-width:1213px;margin-inline:auto}
-    .hero-image>img{width:100%;height:auto}
-    .hero-booking-hotspot{position:absolute;left:12.7%;top:78.5%;width:28.5%;height:12%;border-radius:999px}
-    .hero-booking-hotspot:hover{background:rgba(255,205,100,.06);outline:1px solid rgba(255,211,119,.7);outline-offset:-2px}
-    .hero-under{padding:22px 0 26px;background:linear-gradient(180deg,#0b0906,#100d08)}
-    .hero-under-inner{display:flex;align-items:center;justify-content:space-between;gap:22px}
-    .hero-under p{margin:0;color:var(--muted);font-size:.92rem}
-    .hero-under strong{color:var(--text)}
-    .services{background:radial-gradient(ellipse at 50% 0,rgba(173,113,24,.12),transparent 58%),#090807}
-    .service-layout{display:grid;grid-template-columns:minmax(0,730px) minmax(0,438px);gap:26px;align-items:start;justify-content:center}
-    .art-frame{position:relative;overflow:hidden;border:1px solid rgba(218,166,72,.28);border-radius:17px;background:#0b0906;box-shadow:0 18px 55px rgba(0,0,0,.4)}
-    .art-frame>img{display:block;width:100%;height:auto;max-width:100%;image-rendering:auto}
-    .service-hotspot{position:absolute;top:32%;height:63%;width:24%;border-radius:12px}
-    .service-hotspot:nth-of-type(1){left:2%}
-    .service-hotspot:nth-of-type(2){left:26.5%}
-    .service-hotspot:nth-of-type(3){left:51%}
-    .service-hotspot:nth-of-type(4){left:75.5%}
-    .art-hotspot:hover{background:rgba(255,205,100,.06);outline:1px solid rgba(255,211,119,.7);outline-offset:-2px}
-    .service-note{margin:14px 0 0;text-align:center;color:var(--muted);font-size:.82rem}
-    .course-frame{width:100%;max-width:438px;justify-self:center;transition:transform .25s,border-color .25s}
-    .course-frame:hover{transform:translateY(-4px);border-color:var(--gold)}
-    .course-hotspot{position:absolute;left:56%;top:67%;width:39%;height:27%;border-radius:30px}
-    .gallery{background:linear-gradient(180deg,#0e0c09,#080706)}
-    .gallery-layout{display:grid;grid-template-columns:minmax(0,655px) minmax(0,523px);gap:24px;align-items:start;justify-content:center}
-    .gallery-frame,.testimonials-frame{width:100%;border-radius:16px}
-    .gallery-hotspot{position:absolute;left:70%;top:9%;width:28%;height:24%;border-radius:30px}
-    .contact-section{padding:0 0 76px;background:#080706}
-    .benefits-frame{width:100%;max-width:710px;margin:0 auto 24px;border-radius:14px}
-    .contact-frame{width:100%;max-width:508px;margin-inline:auto;border:0;border-radius:18px;box-shadow:0 0 40px rgba(206,145,37,.12)}
-    .contact-hotspot{position:absolute;inset:3% 2%;border-radius:24px}
-    .contact-cta{display:flex;justify-content:center;margin-top:24px}
-    .site-footer{padding:0 0 26px;background:#050504}
-    .footer-frame{width:100%;max-width:1213px;margin-inline:auto;border-radius:0;border-left:0;border-right:0;box-shadow:none}
-    .footer-hotspot{position:absolute;right:5%;top:24%;width:10%;height:58%;border-radius:14px}
-    .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:22px;color:#8e877a;font-size:.78rem}
-    .footer-bottom a{color:var(--gold-light)}
-    .floating-wa{position:fixed;right:22px;bottom:22px;z-index:80;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#20bd65;color:white;box-shadow:0 8px 30px rgba(0,0,0,.4);transition:transform .2s}
-    .floating-wa:hover{transform:translateY(-4px) scale(1.04)}
-    .floating-wa svg{width:30px;height:30px;fill:currentColor}
-    :focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
-    @media(max-width:980px){
-      .nav{gap:16px}.brand img{width:180px}.nav-links{gap:14px}.nav-links a{font-size:.8rem}.nav-action{padding-inline:15px}
-      .service-layout{grid-template-columns:1fr}.course-frame{width:min(580px,100%);margin-inline:auto}
-    }
-    @media(max-width:760px){
-      html{scroll-padding-top:72px}.container{width:calc(100% - 32px)}
-      .nav{min-height:72px}.brand img{width:168px;height:56px}
-      .menu-toggle{display:grid;place-items:center;margin-left:auto}
-      .nav-action{display:none}
-      .nav-links{position:fixed;inset:72px 0 auto;display:none;flex-direction:column;align-items:stretch;gap:0;padding:12px 22px 22px;background:rgba(8,7,6,.99);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(0,0,0,.35)}
-      .nav-links.open{display:flex}
-      .nav-links a{padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.06);font-size:.95rem}
-      .nav-links a:after{display:none}
-      .hero-booking-hotspot{left:11%;top:78%;width:32%;height:13%}
-      .hero-under{padding:18px 0}.hero-under-inner{align-items:flex-start;flex-direction:column}.hero-under .btn{width:100%}
-      .section{padding:54px 0}.section-heading{margin-bottom:24px}
-      .service-layout{gap:18px}.gallery-layout{grid-template-columns:1fr;gap:18px}
-      .contact-section{padding-bottom:54px}.contact-cta .btn{width:100%}
-      .footer-bottom{flex-direction:column;text-align:center;gap:8px}
-      .floating-wa{right:15px;bottom:15px;width:54px;height:54px}
-    }
-    @media(max-width:420px){
-      .brand img{width:154px;height:54px}.hero-booking-hotspot{left:10%;top:78%;width:34%;height:13%}
-      .section-heading h2{font-size:1.9rem}
-    }
-    @media(prefers-reduced-motion:reduce){
-      *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Beni Du Corte — seu estilo tá na BN. Barbearia, cortes, barba, pigmentação e cursos. Agende pelo WhatsApp.">
+<meta property="og:title" content="Beni Du Corte | Seu estilo tá na BN"><meta property="og:description" content="Corte, estilo e confiança. Agende seu horário."><meta property="og:image" content="assets/03-banner-principal-hero.png">
+<link rel="icon" href="assets/01-logo-referencia.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Beni Du Corte | Seu estilo tá na BN</title>
+<style>
+:root{color-scheme:dark;--bg:#050505;--panel:#101010;--panel2:#171717;--white:#f7f7f7;--muted:#aaa;--line:#343434;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.94);backdrop-filter:blur(14px);border-bottom:1px solid #292929}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;min-width:175px}.brand-mark{font:900 34px/.9 "Barlow Condensed";letter-spacing:-3px;position:relative;padding-top:8px}.brand-mark:before{content:"♛";position:absolute;top:-13px;left:8px;font:18px serif}.brand-copy{font-size:10px;line-height:1.25;letter-spacing:.16em;font-weight:800}.brand-copy b{display:block;font-size:13px;letter-spacing:.08em}
+.navlinks{display:flex;align-items:center;gap:25px}.navlinks a{font-size:12px;font-weight:700;color:#ddd;transition:color .2s}.navlinks a:hover{color:#fff}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border:1px solid #eee;border-radius:999px;background:#f4f4f4;color:#080808;font-size:12px;font-weight:800;letter-spacing:.02em;transition:.2s}.btn:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 25px #ffffff20}.btn.dark{background:transparent;color:#fff}.btn.dark:hover{background:#fff;color:#000}
+.menu{display:none;border:1px solid #444;background:#111;color:white;border-radius:9px;width:42px;height:42px}
+.hero{padding:18px 0 0;background:radial-gradient(ellipse at 50% 30%,#202020 0,transparent 60%)}.hero-art{max-width:1213px;margin:auto;position:relative}.hero-art img{width:100%;height:auto}.hero-cta{display:flex;justify-content:center;padding:18px 0 26px}
+.section{padding:68px 0}.section-head{text-align:center;margin:0 auto 30px}.kicker{font-size:10px;font-weight:800;letter-spacing:.28em;color:#aaa;text-transform:uppercase}.section-head h2{font:800 clamp(32px,5vw,52px)/.98 "Barlow Condensed";text-transform:uppercase;letter-spacing:.02em;margin:8px 0}.section-head h2 em{font-style:normal;color:#aaa}.section-head p{margin:0;color:#999;font-size:13px}
+.services{background:linear-gradient(180deg,#090909,#111 50%,#080808)}.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.service-card{border:1px solid #444;border-radius:13px;min-height:155px;padding:22px 16px;background:linear-gradient(145deg,#191919,#080808);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:.22s}.service-card:hover{border-color:#eee;transform:translateY(-4px);background:#1b1b1b}.service-icon{width:38px;height:38px;margin-bottom:12px;color:#eee}.service-card h3{font:700 20px/1 "Barlow Condensed";margin:0 0 6px;text-transform:uppercase}.service-card p{font-size:11px;color:#999;margin:0}
+.promo{padding-top:10px}.promo-box{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:25px;border:1px solid #333;border-radius:18px;overflow:hidden;background:linear-gradient(120deg,#151515,#050505)}.promo-copy{padding:35px}.promo-copy h2{font:900 clamp(34px,5vw,58px)/.92 "Barlow Condensed";margin:0 0 12px;text-transform:uppercase}.promo-copy h2 span{display:block;color:#aaa}.promo-copy p{color:#aaa;font-size:13px;max-width:440px}.checks{display:grid;gap:8px;margin:18px 0 23px;padding:0;list-style:none;font-size:12px;color:#ddd}.checks li:before{content:"✓";margin-right:9px;color:#fff;font-weight:900}.promo-img{height:100%;min-height:260px;display:flex;align-items:center;justify-content:center;background:#090909}.promo-img img{width:100%;height:100%;max-height:360px;object-fit:contain;filter:grayscale(1)}
+.gallery{background:#090909}.gallery-img{max-width:950px;margin:auto;border:1px solid #333;border-radius:16px;overflow:hidden;background:#111}.gallery-img img{width:100%;height:auto;filter:grayscale(1);transition:filter .25s}.gallery-img:hover img{filter:grayscale(.65)}
+.reviews-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch}.review-art,.benefits{border:1px solid #333;border-radius:15px;overflow:hidden;background:#101010}.review-art img{width:100%;height:100%;object-fit:contain;filter:grayscale(1)}.benefits{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#333}.benefit{padding:22px 16px;background:#101010;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.benefit b{font:700 20px "Barlow Condensed";text-transform:uppercase}.benefit span{font-size:11px;color:#999}
+.contact{background:linear-gradient(180deg,#111,#050505);padding:55px 0}.contact-box{border:1px solid #444;border-radius:18px;padding:35px 25px;text-align:center;background:radial-gradient(ellipse at 50% 0,#222,transparent 70%),#0a0a0a}.contact-box h2{font:900 clamp(34px,5vw,52px)/1 "Barlow Condensed";text-transform:uppercase;margin:0 0 8px}.contact-box p{color:#aaa;font-size:13px;margin:0 0 22px}.phone{display:block;font:800 clamp(25px,5vw,40px)/1 "Barlow Condensed";letter-spacing:.04em;margin:0 0 22px}.social{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:12px;color:#bbb}
+.footer{border-top:1px solid #333;padding:30px 0 22px;text-align:center;background:#030303}.footer-logo{font:900 38px/.9 "Barlow Condensed";letter-spacing:-2px}.footer p{color:#888;font-size:11px;margin:12px 0}.footer small{color:#666;font-size:10px}
+.float-wa{position:fixed;right:20px;bottom:20px;z-index:45;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#f5f5f5;color:#050505;box-shadow:0 8px 30px #0009}.float-wa svg{width:27px;height:27px;fill:currentColor}
+@media(max-width:850px){.navlinks{gap:14px}.navlinks a{font-size:11px}.nav>.btn{display:none}.promo-box{grid-template-columns:1fr}.promo-img{min-height:180px}.reviews-layout{grid-template-columns:1fr}}
+@media(max-width:680px){.wrap{width:calc(100% - 28px)}.nav{height:68px}.menu{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:10px 22px 20px;background:#070707;border-bottom:1px solid #333;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:13px 0;border-bottom:1px solid #222;font-size:13px}.brand{min-width:0}.hero{padding-top:8px}.section{padding:48px 0}.service-grid{grid-template-columns:repeat(2,1fr);gap:10px}.service-card{min-height:135px;padding:16px 10px}.promo-copy{padding:25px 20px}.benefits{grid-template-columns:1fr 1fr}.contact{padding:40px 0}.contact-box{padding:28px 15px}.float-wa{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="#inicio" aria-label="Beni Du Corte — início">
-        <img src="assets/01-logo-referencia.png" alt="Beni Du Corte Barbearia" width="204" height="64" decoding="async">
-      </a>
-      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
-        <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#galeria">Galeria</a><a href="#cursos">Cursos</a><a href="#depoimentos">Depoimentos</a><a href="#contato">Contato</a>
-      </nav>
-      <a class="btn btn-outline nav-action" href="https://wa.me/5565999819129?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer">
-        <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l5.9-1.5A11.8 11.8 0 0 0 23.8 11.5a11.7 11.7 0 0 0-3.3-8ZM12.1 21a9.5 9.5 0 0 1-4.8-1.3l-.4-.2-3.5.9.9-3.4-.2-.4A9.5 9.5 0 1 1 12.1 21Zm5.2-7.1c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a7.8 7.8 0 0 1-2.3-1.4 8.7 8.7 0 0 1-1.6-2c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a13 13 0 0 0 5 4.4c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4s-.2-.3-.5-.5Z"/></svg>
-        Agende seu horário
-      </a>
-    </div>
-  </header>
-
-  <main id="conteudo">
-    <section class="hero" id="inicio" aria-label="Apresentação Beni Du Corte">
-      <div class="hero-image">
-        <img src="assets/03-banner-principal-hero.png" alt="Beni Du Corte Barbearia — mais que um corte, um estilo de vida" fetchpriority="high" decoding="async">
-        <a class="hero-booking-hotspot" href="https://wa.me/5565999819129?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer" aria-label="Agendar horário pelo WhatsApp"></a>
-      </div>
-    </section>
-
-    <section class="hero-under" aria-label="Agendamento">
-      <div class="container hero-under-inner">
-        <p><strong>Seu próximo corte começa aqui.</strong><br>Atendimento de segunda a sábado. Consulte disponibilidade pelo WhatsApp.</p>
-        <a class="btn" href="https://wa.me/5565999819129?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a>
-      </div>
-    </section>
-    <div class="gold-line"></div>
-
-    <section class="section services" id="servicos">
-      <div class="container">
-        <div class="section-heading"><span class="eyebrow">Cuidado em cada detalhe</span><h2>Nossos <span>serviços</span></h2><p>Escolha seu estilo e fale diretamente com o Beni para consultar valores e horários.</p></div>
-        <div class="service-layout">
-          <div>
-            <div class="art-frame">
-              <img src="assets/04-servicos-cards.png" alt="Serviços da barbearia: cortes estilizados, pigmentação, luzes alinhadas e nevou" loading="lazy" decoding="async">
-              <a class="service-hotspot art-hotspot" href="https://wa.me/5565999819129?text=Ol%C3%A1%2C%20Beni!%20Quero%20agendar%20um%20corte%20estilizado." target="_blank" rel="noopener noreferrer" aria-label="Agendar corte estilizado"></a>
-              <a class="service-hotspot art-hotspot" href="https://wa.me/5565999819129?text=Ol%C3%A1%2C%20Beni!%20Tenho%20interesse%20em%20pigmenta%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" aria-label="Consultar pigmentação"></a>
-              <a class="service-hotspot art-hotspot" href="https://wa.me/5565999819129?text=Ol%C3%A1%2C%20Beni!%20Quero%20saber%20sobre%20luzes%20alinhadas." target="_blank" rel="noopener noreferrer" aria-label="Consultar luzes alinhadas"></a>
-              <a class="service-hotspot art-hotspot" href="https://wa.me/5565999819129?text=Ol%C3%A1%2C%20Beni!%20Quero%20saber%20sobre%20o%20nevou." target="_blank" rel="noopener noreferrer" aria-label="Consultar nevou"></a>
-            </div>
-            <p class="service-note">Toque em um serviço para consultar pelo WhatsApp.</p>
-          </div>
-          <div class="art-frame course-frame" id="cursos">
-            <img src="assets/05-destaque-cursos.png" alt="Também oferecemos cursos de barbearia" loading="lazy" decoding="async" decoding="async">
-            <a class="course-hotspot art-hotspot" href="https://wa.me/5565999819129?text=Ol%C3%A1%2C%20Beni!%20Quero%20saber%20mais%20sobre%20os%20cursos%20de%20barbearia." target="_blank" rel="noopener noreferrer" aria-label="Saiba mais sobre os cursos"></a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <div class="gold-line"></div>
-
-    <section class="section gallery" id="galeria">
-      <div class="container">
-        <div class="section-heading"><span class="eyebrow">Estilo que faz a diferença</span><h2>Trabalho com <span>identidade</span></h2><p>Confira alguns dos estilos e acompanhe os novos trabalhos nas redes sociais.</p></div>
-        <div class="gallery-layout">
-          <div class="art-frame gallery-frame">
-            <img src="assets/06-galeria-cortes.png" alt="Galeria de cortes realizados na Beni Du Corte" loading="lazy" decoding="async" decoding="async">
-            <a class="gallery-hotspot art-hotspot" href="https://www.instagram.com/beni_du_corte/" target="_blank" rel="noopener noreferrer" aria-label="Ver mais fotos no Instagram"></a>
-          </div>
-          <div class="art-frame testimonials-frame" id="depoimentos">
-            <img src="assets/07-depoimentos.png" alt="Depoimentos e avaliações apresentados pela Beni Du Corte" loading="lazy" decoding="async" decoding="async">
-          </div>
-        </div>
-      </div>
-    </section>
-    <div class="gold-line"></div>
-
-    <section class="contact-section" id="contato">
-      <div class="container">
-        <div class="art-frame benefits-frame">
-          <img src="assets/08-faixa-diferenciais.png" alt="Atendimento de segunda a sábado, qualidade e estilo que faz a diferença" loading="lazy" decoding="async" decoding="async">
-        </div>
-        <div class="art-frame contact-frame">
-          <img src="assets/09-botao-whatsapp-contato.png" alt="Agende agora pelo WhatsApp: (65) 99981-9129" loading="lazy" decoding="async" decoding="async">
-          <a class="contact-hotspot" href="https://wa.me/5565999819129?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer" aria-label="Conversar com Beni pelo WhatsApp no número (65) 99981-9129"></a>
-        </div>
-        <div class="contact-cta"><a class="btn" href="https://wa.me/5565999819129?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer">Fale com a barbearia pelo WhatsApp</a></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="art-frame footer-frame">
-      <img src="assets/10-rodape-footer.png" alt="Beni Du Corte — estilo, qualidade e confiança" loading="lazy" decoding="async" decoding="async">
-      <a class="footer-hotspot art-hotspot" href="https://www.instagram.com/beni_du_corte/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram da Beni Du Corte"></a>
-    </div>
-    <div class="container footer-bottom">
-      <span>© <span id="year"></span> Beni Du Corte Barbearia. Todos os direitos reservados.</span>
-      <a href="https://www.instagram.com/beni_du_corte/" target="_blank" rel="noopener noreferrer">@beni_du_corte no Instagram</a>
-    </div>
-  </footer>
-
-  <a class="floating-wa" href="https://wa.me/5565999819129?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l5.9-1.5A11.8 11.8 0 0 0 23.8 11.5a11.7 11.7 0 0 0-3.3-8ZM12.1 21a9.5 9.5 0 0 1-4.8-1.3l-.4-.2-3.5.9.9-3.4-.2-.4A9.5 9.5 0 1 1 12.1 21Zm5.2-7.1c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a7.8 7.8 0 0 1-2.3-1.4 8.7 8.7 0 0 1-1.6-2c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a13 13 0 0 0 5 4.4c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4s-.2-.3-.5-.5Z"/></svg>
-  </a>
-
-  <script>
-    (() => {
-      const button = document.querySelector(".menu-toggle");
-      const nav = document.querySelector(".nav-links");
-      const closeMenu = () => {
-        nav.classList.remove("open");
-        document.body.classList.remove("menu-open");
-        button.setAttribute("aria-expanded", "false");
-        button.setAttribute("aria-label", "Abrir menu");
-      };
-      button.addEventListener("click", () => {
-        const isOpen = nav.classList.toggle("open");
-        document.body.classList.toggle("menu-open", isOpen);
-        button.setAttribute("aria-expanded", String(isOpen));
-        button.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
-      });
-      nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
-      document.addEventListener("keydown", event => {
-        if (event.key === "Escape") closeMenu();
-      });
-      window.addEventListener("resize", () => {
-        if (window.innerWidth > 760) closeMenu();
-      });
-      document.getElementById("year").textContent = new Date().getFullYear();
-    })();
-  </script>
-</body>
-</html>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="#inicio" aria-label="Beni Du Corte início"><span class="brand-mark">BN</span><span class="brand-copy"><b>BENI DU CORTE</b>SEU ESTILO TÁ NA</span></a>
+<button class="menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+<nav class="navlinks" aria-label="Menu principal"><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#cursos">Cursos</a><a href="#galeria">Galeria</a><a href="#depoimentos">Depoimentos</a><a href="#contato">Contato</a></nav>
+<a class="btn dark" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">◉ Agende seu horário</a>
+</div></header>
+<main>
+<section class="hero" id="inicio"><div class="hero-art"><img src="assets/03-banner-principal-hero.png" alt="Beni Du Corte — barbearia, seu estilo tá na BN" fetchpriority="high"></div><div class="hero-cta"><a class="btn" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">◉ Agende seu horário</a></div></section>
+<section class="section services" id="servicos"><div class="wrap"><header class="section-head"><span class="kicker">Cuidado em cada detalhe</span><h2>Nossos <em>serviços</em></h2><p>Qualidade, estilo e atitude em cada atendimento.</p></header><div class="service-grid">
+<a class="service-card" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20quero%20agendar%20um%20corte%20masculino." target="_blank" rel="noopener"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.2 8.2 7.6 7.6M15.8 8.2 8.2 15.8"/></svg><h3>Cortes masculinos</h3><p>Seu corte, seu estilo.</p></a>
+<a class="service-card" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20quero%20agendar%20barba%20modelada." target="_blank" rel="noopener"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5c2 0 3 2 3 4v4c0 4 2 7 5 7s5-3 5-7V9c0-2 1-4 3-4M7 9h10M9 14h6"/></svg><h3>Barba modelada</h3><p>Acabamento preciso.</p></a>
+<a class="service-card" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20quero%20saber%20sobre%20pigmenta%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 20 4-1 11-11-3-3L5 16l-1 4ZM14 6l3 3M3 21h18"/></svg><h3>Pigmentação</h3><p>Realce e definição.</p></a>
+<a class="service-card" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20quero%20saber%20sobre%20luzes%20e%20nevou." target="_blank" rel="noopener"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 9 9l4 1-2 12 6-10-4-1 3-9Z"/></svg><h3>Luzes e nevou</h3><p>Transforme seu visual.</p></a>
+</div></div></section>
+<section class="section promo" id="cursos"><div class="wrap"><div class="promo-box"><div class="promo-copy"><span class="kicker">Aprenda com quem faz</span><h2>Curso de <span>barbearia</span></h2><p>Desenvolva sua técnica, aprimore seu acabamento e dê o próximo passo na profissão.</p><ul class="checks"><li>Corte profissional</li><li>Técnicas avançadas</li><li>Certificado incluso</li><li>Suporte especializado</li></ul><a class="btn dark" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Quero%20saber%20mais%20sobre%20os%20cursos%20de%20barbearia." target="_blank" rel="noopener">Saiba mais</a></div><div class="promo-img"><img src="assets/05-destaque-cursos.png" alt="Destaque dos cursos de barbearia" loading="lazy"></div></div></div></section>
+<section class="section gallery" id="galeria"><div class="wrap"><header class="section-head"><span class="kicker">Trabalho com identidade</span><h2>Nossa <em>galeria</em></h2><p>Confira alguns dos nossos trabalhos e acompanhe as novidades.</p></header><a class="gallery-img" href="https://www.instagram.com/beni_du_corte/" target="_blank" rel="noopener" aria-label="Ver trabalhos no Instagram"><img src="assets/06-galeria-cortes.png" alt="Galeria de cortes Beni Du Corte" loading="lazy"></a></div></section>
+<section class="section" id="depoimentos"><div class="wrap"><header class="section-head"><span class="kicker">Quem conhece, recomenda</span><h2>Depoimentos & <em>experiência</em></h2><p>Nosso compromisso é entregar qualidade em cada visita.</p></header><div class="reviews-layout"><div class="review-art"><img src="assets/07-depoimentos.png" alt="Área de depoimentos da barbearia" loading="lazy"></div><div class="benefits"><div class="benefit"><b>Qualidade</b><span>Em cada detalhe</span></div><div class="benefit"><b>Atendimento</b><span>Personalizado</span></div><div class="benefit"><b>Pontualidade</b><span>Respeito ao seu tempo</span></div><div class="benefit"><b>Confiança</b><span>Você em boas mãos</span></div></div></div></div></section>
+<section class="contact" id="contato"><div class="wrap"><div class="contact-box"><span class="kicker">Seu próximo visual começa aqui</span><h2>Fale com a gente</h2><p>Tire suas dúvidas ou agende seu horário diretamente pelo WhatsApp.</p><a class="phone" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">(65) 99236-0041</a><a class="btn" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">◉ Chamar no WhatsApp</a><div class="social"><a href="https://www.instagram.com/beni_du_corte/" target="_blank" rel="noopener">Instagram: @beni_du_corte</a><span>•</span><span>Estilo · Qualidade · Confiança</span></div></div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-logo">BN</div><p>SEU ESTILO TÁ NA · BENI DU CORTE</p><small>© <span id="year"></span> Beni Du Corte. Todos os direitos reservados.</small></div></footer>
+<a class="float-wa" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l5.9-1.5A11.8 11.8 0 0 0 23.8 11.5a11.7 11.7 0 0 0-3.3-8ZM12.1 21a9.5 9.5 0 0 1-4.8-1.3l-.4-.2-3.5.9.9-3.4-.2-.4A9.5 9.5 0 1 1 12.1 21Zm5.2-7.1c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a7.8 7.8 0 0 1-2.3-1.4 8.7 8.7 0 0 1-1.6-2c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a13 13 0 0 0 5 4.4c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4s-.2-.3-.5-.5Z"/></svg></a>
+<script>const menu=document.querySelector('.menu'),links=document.querySelector('.navlinks');menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
