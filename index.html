@@ -51,9 +51,6 @@ main{width:100%;overflow:clip}
 .banner-links .booking{left:91%;width:9%}
 .banner-booking-cta{position:absolute;left:10%;top:73%;width:30%;height:12%;z-index:3;display:block}
 .art-section{scroll-margin-top:14px;will-change:opacity,transform}
-/* Efeito discreto aplicado somente às artes originais, sem alterar os banners. */
-.js-reveal .art-section,.js-reveal .contact-section{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
-.js-reveal .art-section.is-visible,.js-reveal .contact-section.is-visible{opacity:1;transform:translateY(0)}
 .linked-art{position:relative}
 .art-hitarea{position:absolute;inset:0;z-index:2;display:block}
 .art-hitarea:focus-visible{outline:3px solid #fff;outline-offset:-5px}
@@ -79,7 +76,6 @@ main{width:100%;overflow:clip}
  .art-hitarea{touch-action:manipulation}
 }
 @media(hover:hover){.banner-links a:hover,.contact-links a:hover,.art-hitarea:hover,.back-top:hover{background:rgba(255,255,255,.055);filter:brightness(1.08)}}
-@media(max-width:700px){.js-reveal .art-section,.js-reveal .contact-section{transform:translateY(8px);transition-duration:.45s}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;transform:none!important;opacity:1!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BarberShop","name":"Beni Du Corte","url":"https://beni-du-corte.stivy-071.workers.dev/","telephone":"+5565992360041","sameAs":["https://www.instagram.com/beni_du_corte/"],"description":"Barbearia Beni Du Corte — cortes, estilo, cursos e agendamento pelo WhatsApp."}</script>
@@ -130,19 +126,6 @@ main{width:100%;overflow:clip}
 <script>
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const sections = document.querySelectorAll("main > .art-section, main > .contact-section");
-  if (!reduceMotion && "IntersectionObserver" in window) {
-    document.documentElement.classList.add("js-reveal");
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    sections.forEach(section => observer.observe(section));
-  }
   document.querySelectorAll("a[href^=\"#\"]").forEach(link => {
     link.addEventListener("click", event => {
       const target = document.querySelector(link.getAttribute("href"));
