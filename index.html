@@ -35,8 +35,8 @@ main{width:100%;overflow:clip}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .banner,.art-section,.contact-section{width:100%;max-width:1600px;margin:0 auto;background:var(--bg);line-height:0;text-align:center;position:relative;isolation:isolate}
 .banner>img,.art-section>img,.contact-section>img{display:block;width:100%;height:auto;margin:0 auto;object-fit:contain;image-rendering:auto}
-.banner-links{position:absolute;left:0;right:0;top:77%;height:23%;z-index:2}
-.banner-links a{position:absolute;top:0;height:100%;display:block}
+.banner-links{position:absolute;left:0;right:0;top:0;height:16%;z-index:5;pointer-events:none}
+.banner-links a{position:absolute;top:0;height:100%;display:block;pointer-events:auto;cursor:pointer}
 .banner-links a:focus-visible,.contact-links a:focus-visible,.banner-booking-cta:focus-visible,.back-top:focus-visible{outline:2px solid #fff;outline-offset:-3px;border-radius:5px}
 .banner-links .home{left:7%;width:27%}
 .banner-links .services{left:34%;width:12%}
@@ -60,7 +60,7 @@ main{width:100%;overflow:clip}
 .back-top{position:absolute;right:1.5%;top:22%;width:6%;height:58%;display:block;z-index:2}
 @media(max-width:700px){
  :root{--nav-height:50px}
- .banner-links{top:77%;height:23%}
+ .banner-links{top:0;height:18%}
  .banner-links .home{left:5%;width:30%}
  .banner-links .services{left:34%;width:13%}
  .banner-links .gallery{left:47%;width:12%}
