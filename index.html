@@ -8,7 +8,8 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://beni-du-corte.stivy-071.workers.dev/">
 <link rel="preload" as="image" href="assets/MENU%20SUPERIOR%20E%20BANNER.png" fetchpriority="high">
-<meta name="description" content="Beni Du Corte — seu estilo tá na BN. Conheça nossos serviços, cursos de barbearia, veja os cortes e agende seu horário pelo WhatsApp.">
+<meta name="description" content="Beni Du Corte — barbearia, cortes, estilo e cursos. Confira os trabalhos no Instagram e agende seu horário diretamente pelo WhatsApp.">
+<meta name="keywords" content="Beni Du Corte, barbearia, corte masculino, barbeiro, cursos de barbearia, agendamento WhatsApp">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -25,10 +26,12 @@
 :root{color-scheme:dark;--bg:#050505;--white:#fff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:14px;scrollbar-color:#555 #050505}
+::selection{background:#fff;color:#050505}
 body{margin:0;min-width:320px;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button,a{-webkit-tap-highlight-color:transparent}
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:6px}
+img{max-width:100%}
 .skip-link{position:fixed;top:8px;left:8px;z-index:1000;padding:12px 16px;background:#fff;color:#050505;transform:translateY(-150%);transition:transform .2s}
 .skip-link:focus{transform:translateY(0)}
 main{width:100%;overflow:clip}
@@ -36,7 +39,8 @@ main{width:100%;overflow:clip}
 .banner,.art-section,.contact-section{width:100%;max-width:1600px;margin:0 auto;background:var(--bg);line-height:0;text-align:center;position:relative;isolation:isolate}
 .banner>img,.art-section>img,.contact-section>img{display:block;width:100%;height:auto;margin:0 auto;object-fit:contain;image-rendering:auto}
 .banner-links{position:absolute;left:0;right:0;top:0;height:16%;z-index:5;pointer-events:none}
-.banner-links a{position:absolute;top:0;height:100%;display:block;pointer-events:auto;cursor:pointer}
+.banner-links a{position:absolute;top:0;height:100%;display:block;pointer-events:auto;cursor:pointer;transition:background-color .22s ease,filter .22s ease}
+.banner-links a:active,.banner-booking-cta:active,.art-hitarea:active,.contact-links a:active,.back-top:active{background:rgba(255,255,255,.12)}
 .banner-links a:focus-visible,.contact-links a:focus-visible,.banner-booking-cta:focus-visible,.back-top:focus-visible{outline:2px solid #fff;outline-offset:-3px;border-radius:5px}
 .banner-links .home{left:7%;width:27%}
 .banner-links .services{left:34%;width:12%}
@@ -46,7 +50,10 @@ main{width:100%;overflow:clip}
 .banner-links .contact{left:82%;width:9%}
 .banner-links .booking{left:91%;width:9%}
 .banner-booking-cta{position:absolute;left:10%;top:73%;width:30%;height:12%;z-index:3;display:block}
-.art-section{scroll-margin-top:14px}
+.art-section{scroll-margin-top:14px;will-change:opacity,transform}
+/* Efeito discreto aplicado somente às artes originais, sem alterar os banners. */
+.js-reveal .art-section,.js-reveal .contact-section{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.js-reveal .art-section.is-visible,.js-reveal .contact-section.is-visible{opacity:1;transform:translateY(0)}
 .linked-art{position:relative}
 .art-hitarea{position:absolute;inset:0;z-index:2;display:block}
 .art-hitarea:focus-visible{outline:3px solid #fff;outline-offset:-5px}
@@ -71,7 +78,9 @@ main{width:100%;overflow:clip}
  .back-top{right:1.5%;top:22%;width:7%;height:58%}
  .art-hitarea{touch-action:manipulation}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(hover:hover){.banner-links a:hover,.contact-links a:hover,.art-hitarea:hover,.back-top:hover{background:rgba(255,255,255,.055);filter:brightness(1.08)}}
+@media(max-width:700px){.js-reveal .art-section,.js-reveal .contact-section{transform:translateY(8px);transition-duration:.45s}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;transform:none!important;opacity:1!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BarberShop","name":"Beni Du Corte","url":"https://beni-du-corte.stivy-071.workers.dev/","telephone":"+5565992360041","sameAs":["https://www.instagram.com/beni_du_corte/"],"description":"Barbearia Beni Du Corte — cortes, estilo, cursos e agendamento pelo WhatsApp."}</script>
 </head>
@@ -118,5 +127,32 @@ main{width:100%;overflow:clip}
   <a class="back-top" href="#inicio" aria-label="Voltar ao início da página" title="Voltar ao início"></a>
  </footer>
 </main>
+<script>
+(() => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sections = document.querySelectorAll("main > .art-section, main > .contact-section");
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-reveal");
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    sections.forEach(section => observer.observe(section));
+  }
+  document.querySelectorAll("a[href^=\"#\"]").forEach(link => {
+    link.addEventListener("click", event => {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", link.getAttribute("href"));
+    });
+  });
+})();
+</script>
 </body>
 </html>
