@@ -27,7 +27,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:4px;b
 main{width:100%;overflow:hidden}
 .banner,.art-section,.contact-section{width:100%;max-width:1600px;margin:0 auto;background:var(--bg);line-height:0;text-align:center;position:relative}
 .banner>img,.art-section>img,.contact-section>img{display:block;width:100%;height:auto;margin:0 auto;object-fit:contain}
-.banner-links{position:absolute;inset:0 0 auto 0;height:16%;z-index:2}
+.banner-links{position:absolute;left:0;right:0;top:77%;height:23%;z-index:2}
 .banner-links a{position:absolute;top:0;height:100%;display:block}
 .banner-links a:focus-visible,.contact-links a:focus-visible,.course-cta:focus-visible,.banner-booking-cta:focus-visible{outline:2px solid #fff;outline-offset:-3px;border-radius:5px}
 .banner-links .home{left:7%;width:27%}
@@ -39,12 +39,6 @@ main{width:100%;overflow:hidden}
 .banner-links .booking{left:91%;width:9%}
 .banner-booking-cta{position:absolute;left:10%;top:73%;width:30%;height:12%;z-index:3;display:block}
 .site-nav{position:sticky;top:0;z-index:20;min-height:var(--nav-height);display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.4vw,34px);padding:10px 18px;background:rgba(5,5,5,.94);border-top:1px solid #1c1c1c;border-bottom:1px solid #292929;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.site-nav .brand{font-weight:900;letter-spacing:.16em;font-size:17px;white-space:nowrap}
-.site-nav .brand span{font-weight:400;color:#aaa}
-.site-nav .nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,27px);flex-wrap:wrap}
-.site-nav a:not(.brand){font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#d5d5d5;transition:color .2s}
-.site-nav a:not(.brand):hover{color:#fff}
-.site-nav .nav-book{padding:10px 15px;border:1px solid #fff;border-radius:2px;color:#fff!important}
 .art-section{scroll-margin-top:calc(var(--nav-height) + 8px)}
 .art-section img,.contact-section>img{height:auto}
 .course-section{position:relative}
@@ -54,20 +48,11 @@ main{width:100%;overflow:hidden}
 .contact-links a{position:absolute;display:block;pointer-events:auto}
 .contact-links .phone{left:45.5%;top:22%;width:22%;height:42%}
 .contact-links .instagram{left:77.5%;top:40%;width:12.5%;height:30%}
-.gallery-follow{max-width:1600px;margin:0 auto;padding:clamp(26px,5vw,64px) 20px;text-align:center;background:linear-gradient(180deg,#080808,#101010 50%,#080808);border-top:1px solid #222;border-bottom:1px solid #222}
-.gallery-follow .eyebrow{display:block;margin-bottom:10px;color:#aaa;font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
-.gallery-follow h2{margin:0 0 10px;font-size:clamp(22px,3vw,36px);letter-spacing:.04em;text-transform:uppercase}
-.gallery-follow p{max-width:560px;margin:0 auto 22px;color:#bdbdbd;font-size:14px;line-height:1.65}
-.instagram-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid #fff;background:#fff;color:#050505;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s}
-.instagram-button:hover{background:transparent;color:#fff}
 .footer-art{position:relative}
 .back-top{position:absolute;right:1.5%;top:22%;width:6%;height:58%;display:block;z-index:2}
-.floating-whatsapp{position:fixed;right:22px;bottom:22px;z-index:30;display:inline-flex;align-items:center;gap:10px;padding:14px 18px;background:#fff;color:#050505;border:1px solid #fff;box-shadow:0 8px 30px rgba(0,0,0,.45);font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;transition:transform .2s,background .2s,color .2s}
-.floating-whatsapp:hover{transform:translateY(-3px);background:#050505;color:#fff}
-.floating-whatsapp svg{width:18px;height:18px;flex:none}
 @media(max-width:700px){
  :root{--nav-height:50px}
- .banner-links{height:17%}
+ .banner-links{top:77%;height:23%}
  .banner-links .home{left:5%;width:30%}
  .banner-links .services{left:34%;width:13%}
  .banner-links .gallery{left:47%;width:12%}
@@ -75,15 +60,7 @@ main{width:100%;overflow:hidden}
  .banner-links .reviews{left:71%;width:13%}
  .banner-links .contact{left:84%;width:8%}
  .banner-links .booking{left:91%;width:9%}
- .site-nav{justify-content:flex-start;gap:18px;padding:9px 14px;overflow-x:auto;scrollbar-width:none}
- .site-nav::-webkit-scrollbar{display:none}
- .site-nav .brand{font-size:15px}
- .site-nav .nav-links{flex-wrap:nowrap;justify-content:flex-start;gap:18px}
- .site-nav a:not(.brand){font-size:10px;white-space:nowrap}
- .site-nav .nav-book{padding:8px 11px}
  .back-top{right:1.5%;top:22%;width:7%;height:58%}
- .floating-whatsapp{right:12px;bottom:12px;padding:12px 14px;font-size:10px}
- .gallery-follow p{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -104,17 +81,6 @@ main{width:100%;overflow:hidden}
   </nav>
   <a class="banner-booking-cta" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer" aria-label="Agende seu horário pelo WhatsApp"></a>
  </header>
- <nav class="site-nav" aria-label="Menu principal">
-  <a class="brand" href="#inicio" aria-label="Beni Du Corte, início">BN<span> / DU CORTE</span></a>
-  <div class="nav-links">
-   <a href="#servicos">Serviços</a>
-   <a href="#galeria">Galeria</a>
-   <a href="#cursos">Cursos</a>
-   <a href="#depoimentos">Depoimentos</a>
-   <a href="#contato">Contato</a>
-   <a class="nav-book" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer">Agendar</a>
-  </div>
- </nav>
  <section class="art-section" id="servicos" aria-label="Nossos serviços">
   <img src="assets/NOSSOS%20SERVI%C3%87OS.png" alt="Nossos serviços da barbearia Beni Du Corte" loading="lazy" decoding="async">
  </section>
@@ -124,15 +90,6 @@ main{width:100%;overflow:hidden}
  </section>
  <section class="art-section" id="galeria" aria-label="Galeria de cortes">
   <img src="assets/GALERIA%20DE%20CORTES.png" alt="Galeria de cortes realizados na Beni Du Corte" loading="lazy" decoding="async">
- </section>
- <section class="gallery-follow" aria-labelledby="gallery-follow-title">
-  <span class="eyebrow">Trabalhos reais • Beni Du Corte</span>
-  <h2 id="gallery-follow-title">Mais cortes. Mais estilo. Mais BN.</h2>
-  <p>Acompanhe os cortes mais recentes, confira os detalhes de cada trabalho e veja as novidades direto no Instagram oficial.</p>
-  <a class="instagram-button" href="https://www.instagram.com/beni_du_corte/" target="_blank" rel="noopener noreferrer" aria-label="Ver todos os cortes no Instagram da Beni Du Corte">
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
-   Ver cortes no Instagram
-  </a>
  </section>
  <section class="art-section" id="depoimentos" aria-label="Depoimentos e benefícios">
   <img src="assets/Depoimentos%20e%20Benef%C3%ADcios.png" alt="Depoimentos de clientes e benefícios da barbearia" loading="lazy" decoding="async">
@@ -149,9 +106,5 @@ main{width:100%;overflow:hidden}
   <a class="back-top" href="#inicio" aria-label="Voltar ao início da página" title="Voltar ao início"></a>
  </footer>
 </main>
-<a class="floating-whatsapp" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer" aria-label="Agendar seu horário pelo WhatsApp">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-4.8A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.5 8.5c.4 2.5 2.5 4.6 5 5l1.2-1.2 2 1c-.2 1.3-1.2 2-2.5 2-3.6-.5-6.5-3.4-7-7 0-1.3.7-2.3 2-2.5l1 2-1.7.7Z"/></svg>
- Agendar horário
-</a>
 </body>
 </html>
