@@ -47,6 +47,9 @@ main{width:100%;overflow:clip}
 .banner-links .booking{left:91%;width:9%}
 .banner-booking-cta{position:absolute;left:10%;top:73%;width:30%;height:12%;z-index:3;display:block}
 .art-section{scroll-margin-top:14px}
+.linked-art{position:relative}
+.art-hitarea{position:absolute;inset:0;z-index:2;display:block}
+.art-hitarea:focus-visible{outline:3px solid #fff;outline-offset:-5px}
 .art-section img,.contact-section>img{height:auto}
 .contact-section{scroll-margin-top:14px}
 .contact-links{position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -66,6 +69,7 @@ main{width:100%;overflow:clip}
  .banner-links .contact{left:84%;width:8%}
  .banner-links .booking{left:91%;width:9%}
  .back-top{right:1.5%;top:22%;width:7%;height:58%}
+ .art-hitarea{touch-action:manipulation}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -91,11 +95,13 @@ main{width:100%;overflow:clip}
  <section class="art-section" id="servicos" aria-label="Nossos serviços">
   <img src="assets/NOSSOS%20SERVI%C3%87OS.png" alt="Nossos serviços da barbearia Beni Du Corte" loading="lazy" decoding="async">
  </section>
- <section class="art-section" id="cursos" aria-label="Cursos de barbearia">
+ <section class="art-section linked-art" id="cursos" aria-label="Cursos de barbearia">
   <img src="assets/CURSOS%20DE%20BARBEARIA.png" alt="Cursos de barbearia Beni Du Corte" loading="lazy" decoding="async">
+  <a class="art-hitarea" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Tenho%20interesse%20nos%20cursos%20de%20barbearia.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener noreferrer" aria-label="Saiba mais sobre os cursos de barbearia pelo WhatsApp"></a>
  </section>
- <section class="art-section" id="galeria" aria-label="Galeria de cortes">
-  <img src="assets/GALERIA%20DE%20CORTES.png" alt="Galeria de cortes realizados na Beni Du Corte" loading="lazy" decoding="async">
+ <section class="art-section linked-art" id="galeria" aria-label="Galeria de cortes">
+  <img src="assets/GALERIA%20DE%20CORTES.png" alt="Galeria de cortes realizados na Beni Du Corte. Acesse o Instagram para ver os trabalhos mais recentes." loading="lazy" decoding="async">
+  <a class="art-hitarea" href="https://www.instagram.com/beni_du_corte/" target="_blank" rel="noopener noreferrer" aria-label="Ver os cortes e trabalhos recentes no Instagram da Beni Du Corte"></a>
  </section>
  <section class="art-section" id="depoimentos" aria-label="Depoimentos e benefícios">
   <img src="assets/Depoimentos%20e%20Benef%C3%ADcios.png" alt="Depoimentos de clientes e benefícios da barbearia" loading="lazy" decoding="async">
