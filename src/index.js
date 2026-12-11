@@ -18,7 +18,11 @@ function authorized(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (!url.pathname.startsWith("/api/")) {
+      if (url.pathname === "/admin" || url.pathname === "/admin/") return env.ASSETS.fetch(new Request(new URL("/admin.html", url), request));
+      if (url.pathname === "/depoimento" || url.pathname === "/depoimento/") return env.ASSETS.fetch(new Request(new URL("/depoimento.html", url), request));
+      return env.ASSETS.fetch(request);
+    }
 
     if (!env.DB) return json({ error: "Banco de dados não configurado." }, 503);
     if (request.method === "GET" && url.pathname === "/api/depoimentos") {
