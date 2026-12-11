@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "beni-du-corte",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "beni-depoimentos",
+      "database_id": "10183f62-f445-4215-a183-24fdb0049afe"
+    }
+  ]
+}
