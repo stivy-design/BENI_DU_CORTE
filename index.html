@@ -3,66 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="Beni Du Corte — estilo, qualidade e atitude. Conheça nossos serviços, cursos e agende seu horário.">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Beni Du Corte — seu estilo tá na BN. Conheça nossos serviços, cursos e agende seu horário.">
 <title>Beni Du Corte | Seu estilo tá na BN</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080808;--line:#292929;--white:#f7f7f7}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:#050505;color:#fff;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.site-header{position:sticky;top:0;z-index:30;background:rgba(8,8,8,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav-wrap{width:min(100% - 40px,1200px);min-height:72px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{font-size:20px;font-weight:800;letter-spacing:.12em;white-space:nowrap}
-.brand span{color:#aaa;font-weight:500}
-.desktop-nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px)}
-.desktop-nav a,.mobile-nav a{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
-.desktop-nav a:hover,.mobile-nav a:hover{color:#b9b9b9}
-.nav-cta{padding:12px 17px;border:1px solid #eee;border-radius:2px}
-.menu-btn{display:none;background:none;border:1px solid #666;color:#fff;padding:9px 12px;font-size:20px;cursor:pointer}
-.mobile-nav{display:none}
 main{width:100%;overflow:hidden}
-.art-section{width:100%;margin:0 auto;background:#080808;line-height:0;text-align:center}
+.art-section{width:100%;margin:0 auto;background:#050505;line-height:0;text-align:center;scroll-margin-top:0}
 .art-section img{display:block;width:100%;max-width:1600px;height:auto;margin:0 auto;object-fit:contain}
-.art-section a{outline-offset:-4px}
-.art-section img[loading="lazy"]{content-visibility:auto}
-.float-wa{position:fixed;right:22px;bottom:22px;z-index:40;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#090909;box-shadow:0 6px 24px #0008;font-size:25px;font-weight:800;transition:transform .2s}
+.banner{position:relative;width:100%;max-width:1600px;margin:0 auto;line-height:0}
+.banner>img{display:block;width:100%;height:auto}
+.banner-links{position:absolute;inset:0 0 auto 0;height:16%;z-index:2}
+.banner-links a{position:absolute;top:0;height:100%;display:block}
+.banner-links a:focus-visible{outline:2px solid #fff;outline-offset:-5px;border-radius:5px}
+.banner-links .home{left:7%;width:27%}
+.banner-links .services{left:34%;width:12%}
+.banner-links .gallery{left:46%;width:11%}
+.banner-links .courses{left:57%;width:12%}
+.banner-links .reviews{left:69%;width:13%}
+.banner-links .contact{left:82%;width:9%}
+.banner-links .booking{left:91%;width:9%}
+.float-wa{position:fixed;right:22px;bottom:22px;z-index:20;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#080808;box-shadow:0 5px 22px #0009;font-size:25px;font-weight:700;transition:transform .2s}
 .float-wa:hover{transform:translateY(-3px)}
-@media(max-width:760px){
- .nav-wrap{width:calc(100% - 32px);min-height:64px}
- .desktop-nav{display:none}
- .menu-btn{display:block}
- .mobile-nav{position:absolute;top:64px;left:0;right:0;padding:8px 20px 18px;background:#0b0b0b;border-bottom:1px solid var(--line);display:none;grid-template-columns:1fr 1fr;gap:0 18px}
- .mobile-nav.open{display:grid}
- .mobile-nav a{padding:15px 2px;border-bottom:1px solid #252525}
- .mobile-nav .mobile-cta{grid-column:1/-1;color:#fff}
- .float-wa{width:49px;height:49px;right:14px;bottom:14px}
+@media(max-width:700px){
+ .banner-links{height:17%}
+ .banner-links .home{left:5%;width:30%}
+ .banner-links .services{left:34%;width:13%}
+ .banner-links .gallery{left:47%;width:12%}
+ .banner-links .courses{left:59%;width:12%}
+ .banner-links .reviews{left:71%;width:13%}
+ .banner-links .contact{left:84%;width:8%}
+ .banner-links .booking{left:91%;width:9%}
+ .float-wa{width:47px;height:47px;right:13px;bottom:13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="site-header">
- <div class="nav-wrap">
-  <a class="brand" href="#inicio" aria-label="Beni Du Corte início">BENI <span>DU CORTE</span></a>
-  <nav class="desktop-nav" aria-label="Menu principal">
-   <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#cursos">Cursos</a><a href="#galeria">Galeria</a><a href="#depoimentos">Depoimentos</a><a href="#contato">Contato</a>
-   <a class="nav-cta" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar</a>
-  </nav>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu">☰</button>
- </div>
- <nav class="mobile-nav" id="mobile-nav" aria-label="Menu para celular">
-  <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#cursos">Cursos</a><a href="#galeria">Galeria</a><a href="#depoimentos">Depoimentos</a><a href="#contato">Contato</a>
-  <a class="mobile-cta" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar horário ↗</a>
- </nav>
-</header>
 <main>
- <section class="art-section" id="inicio" aria-label="Menu superior e banner principal">
-  <img src="assets/MENU%20SUPERIOR%20E%20BANNER.png" alt="Beni Du Corte — menu superior e banner principal" fetchpriority="high">
+ <section class="banner" id="inicio" aria-label="Banner principal e menu de navegação da Beni Du Corte">
+  <img src="assets/MENU%20SUPERIOR%20E%20BANNER.png" alt="Beni Du Corte — seu estilo tá na BN. Banner principal com menu de navegação." fetchpriority="high">
+  <nav class="banner-links" aria-label="Navegação do banner">
+   <a class="home" href="#inicio" aria-label="Início"></a>
+   <a class="services" href="#servicos" aria-label="Nossos serviços"></a>
+   <a class="gallery" href="#galeria" aria-label="Galeria de cortes"></a>
+   <a class="courses" href="#cursos" aria-label="Cursos de barbearia"></a>
+   <a class="reviews" href="#depoimentos" aria-label="Depoimentos"></a>
+   <a class="contact" href="#contato" aria-label="Contato"></a>
+   <a class="booking" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="Agendar horário pelo WhatsApp"></a>
+  </nav>
  </section>
  <section class="art-section" id="servicos" aria-label="Nossos serviços">
   <img src="assets/NOSSOS%20SERVI%C3%87OS.png" alt="Nossos serviços da barbearia Beni Du Corte" loading="lazy" decoding="async">
@@ -84,21 +76,5 @@ main{width:100%;overflow:hidden}
  </footer>
 </main>
 <a class="float-wa" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">✆</a>
-<script>
-const button=document.querySelector('.menu-btn');
-const menu=document.querySelector('.mobile-nav');
-button.addEventListener('click',()=>{
- const isOpen=menu.classList.toggle('open');
- button.setAttribute('aria-expanded',String(isOpen));
- button.setAttribute('aria-label',isOpen?'Fechar menu':'Abrir menu');
- button.textContent=isOpen?'×':'☰';
-});
-menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
- menu.classList.remove('open');
- button.setAttribute('aria-expanded','false');
- button.setAttribute('aria-label','Abrir menu');
- button.textContent='☰';
-}));
-</script>
 </body>
 </html>
