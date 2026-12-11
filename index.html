@@ -78,39 +78,6 @@ main{width:100%;overflow:clip}
 @media(hover:hover){.banner-links a:hover,.contact-links a:hover,.art-hitarea:hover,.back-top:hover{background:rgba(255,255,255,.055);filter:brightness(1.08)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;transform:none!important;opacity:1!important}}
 
-/* Depoimentos interativos integrados ao banner original */
-.reviews-ui{position:relative;z-index:4;width:min(920px,calc(100% - 36px));margin:clamp(18px,3vw,42px) auto 0;padding:clamp(18px,3vw,32px);line-height:1.5;text-align:left;background:linear-gradient(145deg,#151515,#080808);border:1px solid #343434;border-radius:18px;box-shadow:0 18px 55px #0009;color:#fff}
-.reviews-ui h2,.reviews-ui h3{margin:0 0 8px;font-size:clamp(20px,3vw,28px);line-height:1.15;letter-spacing:.02em}
-.reviews-ui p{margin:0 0 18px;color:#c7c7c7;font-size:14px}
-.review-form{display:grid;grid-template-columns:1fr 150px;gap:12px}
-.review-form label,.admin-login label{display:grid;gap:6px;font-size:13px;font-weight:700;color:#e9e9e9}
-.review-form input,.review-form select,.review-form textarea,.admin-login input,.admin-toolbar select{width:100%;min-width:0;padding:12px 13px;border:1px solid #444;border-radius:9px;background:#080808;color:#fff;font:inherit;outline:none}
-.review-form textarea{grid-column:1/-1;min-height:105px;resize:vertical}
-.review-form input:focus,.review-form select:focus,.review-form textarea:focus,.admin-login input:focus,.admin-toolbar select:focus{border-color:#fff;box-shadow:0 0 0 2px #ffffff22}
-.review-form button,.admin-login button,.admin-toolbar button,.review-actions button{min-height:43px;padding:10px 16px;border:1px solid #fff;border-radius:9px;background:#fff;color:#080808;font-weight:800;cursor:pointer}
-.review-form button{grid-column:1/-1}
-.review-form button:disabled,.admin-login button:disabled,.admin-toolbar button:disabled,.review-actions button:disabled{opacity:.55;cursor:wait}
-.review-feedback{min-height:22px;margin:10px 0 0!important;font-size:13px!important}
-.public-reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
-.public-review,.admin-review{padding:15px;border:1px solid #333;border-radius:12px;background:#0c0c0c}
-.public-review strong,.admin-review strong{display:block;margin-bottom:5px}
-.review-stars{color:#f4cf65;letter-spacing:2px}
-.public-review p,.admin-review p{margin:8px 0 0;color:#ddd;overflow-wrap:anywhere}
-.admin-access{margin-top:22px;padding-top:17px;border-top:1px solid #333}
-.admin-access summary{width:max-content;max-width:100%;cursor:pointer;font-size:13px;font-weight:800;color:#d0d0d0}
-.admin-login{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-top:15px}
-.admin-login label{flex:1 1 240px}
-.admin-login button{flex:0 0 auto}
-.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0}
-.admin-toolbar label{display:flex;align-items:center;gap:8px;font-size:13px}
-.admin-toolbar select{width:auto;min-width:140px}
-.admin-list{display:grid;gap:10px}
-.admin-review-head{display:flex;justify-content:space-between;gap:10px;align-items:start}
-.admin-review small{color:#aaa}
-.review-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.review-actions button{min-height:36px;padding:7px 12px;font-size:12px}
-.review-actions .reject{background:#171717;color:#fff;border-color:#555}
-@media(max-width:600px){.reviews-ui{width:calc(100% - 20px);padding:17px;border-radius:13px}.review-form{grid-template-columns:1fr}.review-form textarea,.review-form button{grid-column:1}.admin-login{align-items:stretch}.admin-login button{width:100%}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BarberShop","name":"Beni Du Corte","url":"https://beni-du-corte.stivy-071.workers.dev/","telephone":"+5565992360041","sameAs":["https://www.instagram.com/beni_du_corte/"],"description":"Barbearia Beni Du Corte — cortes, estilo, cursos e agendamento pelo WhatsApp."}</script>
 </head>
@@ -144,32 +111,10 @@ main{width:100%;overflow:clip}
  </section>
  <section class="art-section" id="depoimentos" aria-label="Depoimentos e benefícios">
   <img src="assets/Depoimentos%20e%20Benef%C3%ADcios.png" alt="Depoimentos de clientes e benefícios da barbearia" loading="lazy" decoding="async">
-  <div class="reviews-ui" id="reviews-ui">
-   <h2>Conte como foi sua experiência</h2>
-   <p>Sua opinião é importante para a Beni Du Corte. Envie seu depoimento; ele será publicado depois da aprovação.</p>
-   <form class="review-form" id="review-form">
-    <label>Seu nome<input name="nome" maxlength="70" autocomplete="name" required placeholder="Como podemos te chamar?"></label>
-    <label>Sua avaliação<select name="nota" required><option value="5">★★★★★ — Excelente</option><option value="4">★★★★☆ — Muito bom</option><option value="3">★★★☆☆ — Bom</option><option value="2">★★☆☆☆ — Regular</option><option value="1">★☆☆☆☆ — Ruim</option></select></label>
-    <label style="grid-column:1/-1">Seu depoimento<textarea name="mensagem" minlength="8" maxlength="600" required placeholder="Conte o que achou do atendimento e do corte..."></textarea></label>
-    <button type="submit">ENVIAR DEPOIMENTO</button>
-   </form>
-   <p class="review-feedback" id="review-feedback" role="status" aria-live="polite"></p>
-   <div class="public-reviews" id="public-reviews" aria-live="polite"></div>
-   <details class="admin-access">
-    <summary>ÁREA DO ADMINISTRADOR · APROVAR DEPOIMENTOS</summary>
-    <form class="admin-login" id="admin-login">
-     <label>Senha de administrador<input id="admin-password" type="password" autocomplete="current-password" required placeholder="Digite sua senha secreta"></label>
-     <button type="submit">ENTRAR</button>
-    </form>
-    <p class="review-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
-    <div id="admin-panel" hidden>
-     <div class="admin-toolbar">
-      <label>Exibir<select id="admin-status"><option value="pendente">Pendentes</option><option value="aprovado">Aprovados</option><option value="rejeitado">Rejeitados</option></select></label>
-      <button type="button" id="admin-refresh">ATUALIZAR LISTA</button>
-     </div>
-     <div class="admin-list" id="admin-list"></div>
-    </div>
-   </details>
+  <div class="review-page-cta" style="position:relative;z-index:4;width:min(760px,calc(100% - 32px));margin:clamp(18px,3vw,38px) auto 0;padding:22px 18px;text-align:center;line-height:1.5;background:#101010;border:1px solid #393939;border-radius:14px;color:#fff;">
+   <h2 style="margin:0 0 8px;font-size:clamp(20px,3vw,28px);">Sua opinião faz parte da nossa história</h2>
+   <p style="margin:0 0 16px;color:#c8c8c8;font-size:14px;">Conte como foi sua experiência na Beni Du Corte e ajude outras pessoas a conhecer nosso trabalho.</p>
+   <a href="/depoimento" style="display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:8px;background:#fff;color:#080808;font-weight:800;font-size:13px;letter-spacing:.04em;">DEIXAR MEU DEPOIMENTO</a>
   </div>
  </section>
  <section class="contact-section" id="contato" aria-label="Fale com a gente">
@@ -196,67 +141,6 @@ main{width:100%;overflow:clip}
       history.replaceState(null, "", link.getAttribute("href"));
     });
   });
-})();
-</script>
-
-<script>
-(() => {
- const $ = id => document.getElementById(id);
- const feedback = (id, message, error=false) => { const el=$(id); if(el){el.textContent=message;el.style.color=error?"#ff9b9b":"#c9e9b2";} };
- const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
- let adminToken = "";
- async function api(path, options={}) {
-  const headers = new Headers(options.headers || {});
-  if(options.body) headers.set("content-type","application/json");
-  if(adminToken) headers.set("authorization","Bearer "+adminToken);
-  const response = await fetch(path,{...options,headers,cache:"no-store"});
-  let data={}; try{data=await response.json();}catch{}
-  if(!response.ok) throw new Error(data.error || "Não foi possível concluir a solicitação.");
-  return data;
- }
- function renderPublic(items) {
-  const target=$("public-reviews"); if(!target)return;
-  target.innerHTML="";
-  if(!items.length){target.innerHTML='<p class="review-feedback">Ainda não há depoimentos publicados. Seja o primeiro a compartilhar sua experiência.</p>';return;}
-  target.innerHTML=items.map(item=>'<article class="public-review"><strong>'+escapeHtml(item.nome)+'</strong><div class="review-stars" aria-label="'+Number(item.nota)+' de 5 estrelas">'+("★".repeat(Math.max(0,Math.min(5,Number(item.nota)||0))))+("☆".repeat(5-Math.max(0,Math.min(5,Number(item.nota)||0))))+'</div><p>'+escapeHtml(item.mensagem)+'</p></article>').join("");
- }
- async function loadPublic(){
-  try{const data=await api("/api/depoimentos");renderPublic(data.depoimentos||[]);}
-  catch{const target=$("public-reviews");if(target)target.innerHTML='<p class="review-feedback">Os depoimentos publicados estarão disponíveis em breve.</p>';}
- }
- $("review-form")?.addEventListener("submit",async event=>{
-  event.preventDefault();const form=event.currentTarget;const button=form.querySelector("button[type=submit]");button.disabled=true;feedback("review-feedback","Enviando seu depoimento...");
-  const values=Object.fromEntries(new FormData(form).entries());values.nota=Number(values.nota);
-  try{const result=await api("/api/depoimentos",{method:"POST",body:JSON.stringify(values)});form.reset();feedback("review-feedback",result.message||"Depoimento enviado para aprovação.");}
-  catch(error){feedback("review-feedback",error.message,true);}
-  finally{button.disabled=false;}
- });
- async function loadAdmin(){
-  const status=$("admin-status").value;const list=$("admin-list");list.innerHTML='<p class="review-feedback">Carregando depoimentos...</p>';
-  try{
-   const data=await api("/api/admin/depoimentos?status="+encodeURIComponent(status));
-   const items=data.depoimentos||[];
-   if(!items.length){list.innerHTML='<p class="review-feedback">Nenhum depoimento nesta lista.</p>';return;}
-   list.innerHTML=items.map(item=>'<article class="admin-review" data-id="'+Number(item.id)+'"><div class="admin-review-head"><div><strong>'+escapeHtml(item.nome)+'</strong><div class="review-stars">'+("★".repeat(Math.max(0,Math.min(5,Number(item.nota)||0))))+'</div></div><small>'+escapeHtml(item.criado_em||"")+'</small></div><p>'+escapeHtml(item.mensagem)+'</p>'+(status==="pendente"?'<div class="review-actions"><button type="button" data-status="aprovado">APROVAR</button><button type="button" class="reject" data-status="rejeitado">REJEITAR</button></div>':'')+'</article>').join("");
-  }catch(error){feedback("admin-feedback",error.message,true);if(error.message.includes("autorizado")){adminToken="";$("admin-panel").hidden=true;}}
- }
- $("admin-login")?.addEventListener("submit",async event=>{
-  event.preventDefault();const button=event.currentTarget.querySelector("button");const password=$("admin-password").value;button.disabled=true;feedback("admin-feedback","Verificando acesso...");
-  adminToken=password;
-  try{await api("/api/admin/depoimentos?status=pendente");$("admin-panel").hidden=false;$("admin-password").value="";feedback("admin-feedback","Acesso autorizado. Você pode gerenciar os depoimentos.");await loadAdmin();}
-  catch(error){adminToken="";feedback("admin-feedback","Senha incorreta ou não foi possível acessar o painel.",true);}
-  finally{button.disabled=false;}
- });
- $("admin-list")?.addEventListener("click",async event=>{
-  const button=event.target.closest("button[data-status]");if(!button)return;
-  const card=button.closest("[data-id]");if(!card)return;
-  button.disabled=true;
-  try{const result=await api("/api/admin/depoimentos/"+encodeURIComponent(card.dataset.id),{method:"PATCH",body:JSON.stringify({status:button.dataset.status})});feedback("admin-feedback",result.message||"Depoimento atualizado.");await loadAdmin();await loadPublic();}
-  catch(error){feedback("admin-feedback",error.message,true);button.disabled=false;}
- });
- $("admin-status")?.addEventListener("change",loadAdmin);
- $("admin-refresh")?.addEventListener("click",loadAdmin);
- loadPublic();
 })();
 </script>
 </body>
