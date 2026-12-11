@@ -46,6 +46,14 @@ main{width:100%;overflow:hidden}
 .site-nav a:not(.brand):hover{color:#fff}
 .site-nav .nav-book{padding:10px 15px;border:1px solid #fff;border-radius:2px;color:#fff!important}
 .art-section{scroll-margin-top:calc(var(--nav-height) + 8px)}
+.section-action{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:26px 18px 34px;background:#080808}
+.section-action a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid #fff;color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transition:background .2s,color .2s}
+.section-action a.primary{background:#fff;color:#050505}
+.section-action a:hover{background:#fff;color:#050505}
+.section-action a.primary:hover{background:transparent;color:#fff}
+.contact-action{padding:26px 18px 40px;background:#080808;text-align:center}
+.contact-action p{margin:0 0 16px;color:#bbb;font-size:13px;line-height:1.6}
+.contact-action a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:#fff;color:#050505;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
 .art-section img,.contact-section>img{height:auto}
 .course-section{position:relative}
 .course-cta{position:absolute;inset:0;z-index:2;display:block}
@@ -118,6 +126,9 @@ main{width:100%;overflow:hidden}
  <section class="art-section" id="servicos" aria-label="Nossos serviços">
   <img src="assets/NOSSOS%20SERVI%C3%87OS.png" alt="Nossos serviços da barbearia Beni Du Corte" loading="lazy" decoding="async">
  </section>
+ <div class="section-action" aria-label="Agendamento de serviços">
+  <a class="primary" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Quero%20conhecer%20os%20servi%C3%A7os%20e%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer">Conhecer serviços e agendar</a>
+ </div>
  <section class="art-section course-section" id="cursos" aria-label="Cursos de barbearia">
   <img src="assets/CURSOS%20DE%20BARBEARIA.png" alt="Cursos de barbearia Beni Du Corte" loading="lazy" decoding="async">
   <a class="course-cta" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Tenho%20interesse%20nos%20cursos%20de%20barbearia.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener noreferrer" aria-label="Saiba mais sobre os cursos de barbearia pelo WhatsApp"></a>
@@ -144,6 +155,10 @@ main{width:100%;overflow:hidden}
    <a class="instagram" href="https://www.instagram.com/beni_du_corte/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram @beni_du_corte"></a>
   </div>
  </section>
+ <div class="contact-action">
+  <p>Ficou com alguma dúvida ou quer reservar seu horário?</p>
+  <a href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Vim%20pelo%20site%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer">Falar agora pelo WhatsApp</a>
+ </div>
  <footer class="art-section footer-art" aria-label="Rodapé">
   <img src="assets/Rodap%C3%A9%20com%20a%20Logo.png" alt="Beni Du Corte — logo e rodapé" loading="lazy" decoding="async">
   <a class="back-top" href="#inicio" aria-label="Voltar ao início da página" title="Voltar ao início"></a>
