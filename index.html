@@ -62,22 +62,23 @@ main{width:100%;overflow:clip}
 .contact-links .instagram{left:77.5%;top:40%;width:12.5%;height:30%}
 .footer-art{position:relative}
 .back-top{position:absolute;right:1.5%;top:22%;width:6%;height:58%;display:block;z-index:2}
-/* Mobile: banners originais em sequência, com encaixe suave por seção */
+/* Mobile: um banner inteiro por tela, com fundo de respiro e sem recortes */
 @media(max-width:700px){
  html{
    scroll-padding-top:0;
    scroll-snap-type:y mandatory;
    scroll-behavior:smooth;
  }
- body{min-width:320px;overflow-x:hidden}
+ body{min-width:320px;overflow-x:hidden;background:#050505}
  main{width:100%;overflow:visible}
  .banner,.art-section,.contact-section,.footer-art{
-   display:block;
+   display:grid;
+   place-items:center;
    width:100%;
    max-width:none;
-   height:auto;
-   min-height:0;
-   margin:0 auto;
+   height:100svh;
+   min-height:100svh;
+   margin:0;
    padding:0;
    overflow:hidden;
    line-height:0;
@@ -86,12 +87,27 @@ main{width:100%;overflow:clip}
    scroll-snap-stop:always;
    scroll-margin:0;
  }
- .banner>img,.art-section>img,.contact-section>img,.footer-art>img{
+ .banner-frame{
+   position:relative;
+   width:100%;
+   max-width:100%;
+   margin:0 auto;
+   line-height:0;
+ }
+ .banner-frame>img{
+   display:block;
+   width:100%;
+   height:auto;
+   max-height:100svh;
+   object-fit:contain;
+   margin:0 auto;
+ }
+ .art-section>img,.contact-section>img,.footer-art>img{
    display:block!important;
    width:100%;
    height:auto;
    max-width:100%;
-   max-height:none;
+   max-height:100svh;
    margin:0 auto;
    object-fit:contain;
  }
@@ -109,14 +125,28 @@ main{width:100%;overflow:clip}
  .contact-links .phone{left:45.5%;top:22%;width:22%;height:42%}
  .contact-links .instagram{left:77.5%;top:40%;width:12.5%;height:30%}
  .back-top{right:1.5%;top:22%;width:8%;height:58%}
+ #depoimentos{
+   grid-template-rows:minmax(0,1fr) auto;
+   align-content:center;
+   gap:10px;
+   padding:12px 0;
+ }
+ #depoimentos>img{
+   width:100%;
+   height:100%;
+   max-height:66svh;
+   object-fit:contain;
+ }
  #depoimentos .review-page-cta{
    width:min(760px,calc(100% - 24px))!important;
-   margin:12px auto 16px!important;
-   padding:16px 13px!important;
+   max-height:27svh;
+   overflow:auto;
+   margin:0 auto!important;
+   padding:12px 13px!important;
  }
- #depoimentos .review-page-cta h2{font-size:20px!important;line-height:1.25}
- #depoimentos .review-page-cta p{font-size:13px!important;line-height:1.45}
- #depoimentos .review-page-cta a{min-height:44px}
+ #depoimentos .review-page-cta h2{font-size:clamp(16px,4.6vw,20px)!important;line-height:1.2}
+ #depoimentos .review-page-cta p{font-size:12px!important;line-height:1.35;margin-bottom:10px!important}
+ #depoimentos .review-page-cta a{min-height:40px}
 }
 @media(hover:hover){.banner-links a:hover,.contact-links a:hover,.art-hitarea:hover,.back-top:hover{background:rgba(255,255,255,.055);filter:brightness(1.08)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;transform:none!important;opacity:1!important}}
@@ -129,6 +159,7 @@ main{width:100%;overflow:clip}
 <main id="conteudo">
  <h1 class="sr-only">Beni Du Corte — seu estilo tá na BN</h1>
  <header class="banner" id="inicio" aria-label="Banner principal e menu de navegação da Beni Du Corte">
+  <div class="banner-frame">
   <img src="assets/MENU%20SUPERIOR%20E%20BANNER.png" alt="Beni Du Corte — seu estilo tá na BN. Banner principal com menu de navegação." fetchpriority="high" decoding="async">
   <nav class="banner-links" aria-label="Navegação do banner">
    <a class="home" href="#inicio" aria-label="Início"></a>
@@ -140,6 +171,7 @@ main{width:100%;overflow:clip}
    <a class="booking" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer" aria-label="Agendar horário pelo WhatsApp"></a>
   </nav>
   <a class="banner-booking-cta" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer" aria-label="Agende seu horário pelo WhatsApp"></a>
+  </div>
  </header>
  <section class="art-section" id="servicos" aria-label="Nossos serviços">
   <img src="assets/NOSSOS%20SERVI%C3%87OS.png" alt="Nossos serviços da barbearia Beni Du Corte" loading="lazy" decoding="async">
