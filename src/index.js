@@ -8,7 +8,7 @@ const clean = (value, max) => String(value ?? "").trim().slice(0, max);
 
 function authorized(request, env) {
   const expected = env.ADMIN_PASSWORD;
-  const supplied = (request.headers.get("authorization") || "").replace(/^Bearer\\s+/i, "");
+  const supplied = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   if (!expected || !supplied || supplied.length !== expected.length) return false;
   let diff = 0;
   for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ supplied.charCodeAt(i);
@@ -59,7 +59,7 @@ export default {
         return json({ depoimentos: results || [] });
       }
 
-      const match = url.pathname.match(/^\\/api\\/admin\\/depoimentos\\/(\\d+)$/);
+      const match = url.pathname.match(/^\/api\/admin\/depoimentos\/(\d+)$/);
       if (request.method === "PATCH" && match) {
         let body;
         try { body = await request.json(); } catch { return json({ error: "Dados inválidos." }, 400); }
