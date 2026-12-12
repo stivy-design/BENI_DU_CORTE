@@ -8,7 +8,7 @@ const clean = (value, max) => String(value ?? "").trim().slice(0, max);
 
 function authorized(request, env) {
   const expected = env.ADMIN_PASSWORD;
-  const supplied = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  const supplied = (request.headers.get("authorization") || "").replace(/^Bearer\\s+/i, "");
   if (!expected || !supplied || supplied.length !== expected.length) return false;
   let diff = 0;
   for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ supplied.charCodeAt(i);
@@ -35,16 +35,16 @@ export default {
     if (request.method === "POST" && url.pathname === "/api/depoimentos") {
       let body;
       try { body = await request.json(); } catch { return json({ error: "Envie os dados em formato válido." }, 400); }
-      const nome = clean(body.nome, 70);
+      const nome = clean(body.nome, 70) || "Cliente";
       const mensagem = clean(body.mensagem, 600);
       const nota = Number(body.nota);
-      if (nome.length < 2 || mensagem.length < 8 || !Number.isInteger(nota) || nota < 1 || nota > 5) {
-        return json({ error: "Confira nome, avaliação e mensagem antes de enviar." }, 400);
+      if (mensagem.length < 8 || !Number.isInteger(nota) || nota < 1 || nota > 5) {
+        return json({ error: "Confira sua avaliação e escreva um depoimento com pelo menos 8 caracteres." }, 400);
       }
       await env.DB.prepare(
         "INSERT INTO depoimentos (nome, nota, mensagem, status) VALUES (?, ?, ?, 'pendente')"
       ).bind(nome, nota, mensagem).run();
-      return json({ message: "Depoimento enviado para aprovação." }, 201);
+      return json({ message: "Depoimento enviado para aprovação. Obrigado pela avaliação!" }, 201);
     }
 
     if (url.pathname.startsWith("/api/admin/")) {
@@ -59,7 +59,7 @@ export default {
         return json({ depoimentos: results || [] });
       }
 
-      const match = url.pathname.match(/^\/api\/admin\/depoimentos\/(\d+)$/);
+      const match = url.pathname.match(/^\\/api\\/admin\\/depoimentos\\/(\\d+)$/);
       if (request.method === "PATCH" && match) {
         let body;
         try { body = await request.json(); } catch { return json({ error: "Dados inválidos." }, 400); }
