@@ -62,19 +62,38 @@ main{width:100%;overflow:clip}
 .contact-links .instagram{left:77.5%;top:40%;width:12.5%;height:30%}
 .footer-art{position:relative}
 .back-top{position:absolute;right:1.5%;top:22%;width:6%;height:58%;display:block;z-index:2}
-/* Mobile: manter somente os banners originais, proporcionais e com links ativos */
+/* Mobile: banners originais em sequência, com encaixe suave por seção */
 @media(max-width:700px){
- html{scroll-padding-top:0;scroll-snap-type:none}
+ html{
+   scroll-padding-top:0;
+   scroll-snap-type:y mandatory;
+   scroll-behavior:smooth;
+ }
  body{min-width:320px;overflow-x:hidden}
- main{width:100%;overflow:hidden}
+ main{width:100%;overflow:visible}
  .banner,.art-section,.contact-section,.footer-art{
-   display:block;width:100%;max-width:none;height:auto;min-height:0;
-   margin:0 auto;padding:0;overflow:hidden;line-height:0;
-   background:#050505;scroll-margin-top:0
+   display:block;
+   width:100%;
+   max-width:none;
+   height:auto;
+   min-height:0;
+   margin:0 auto;
+   padding:0;
+   overflow:hidden;
+   line-height:0;
+   background:#050505;
+   scroll-snap-align:start;
+   scroll-snap-stop:always;
+   scroll-margin:0;
  }
  .banner>img,.art-section>img,.contact-section>img,.footer-art>img{
-   display:block!important;width:100%;height:auto;max-width:100%;
-   max-height:none;margin:0 auto;object-fit:contain
+   display:block!important;
+   width:100%;
+   height:auto;
+   max-width:100%;
+   max-height:none;
+   margin:0 auto;
+   object-fit:contain;
  }
  .banner-links{display:block;top:0;left:0;right:0;height:16%;z-index:5}
  .banner-links .home{left:7%;width:27%}
@@ -92,7 +111,8 @@ main{width:100%;overflow:clip}
  .back-top{right:1.5%;top:22%;width:8%;height:58%}
  #depoimentos .review-page-cta{
    width:min(760px,calc(100% - 24px))!important;
-   margin:12px auto 16px!important;padding:16px 13px!important
+   margin:12px auto 16px!important;
+   padding:16px 13px!important;
  }
  #depoimentos .review-page-cta h2{font-size:20px!important;line-height:1.25}
  #depoimentos .review-page-cta p{font-size:13px!important;line-height:1.45}
@@ -123,7 +143,6 @@ main{width:100%;overflow:clip}
  </header>
  <section class="art-section" id="servicos" aria-label="Nossos serviços">
   <img src="assets/NOSSOS%20SERVI%C3%87OS.png" alt="Nossos serviços da barbearia Beni Du Corte" loading="lazy" decoding="async">
- </div>
  </section>
  <section class="art-section linked-art" id="cursos" aria-label="Cursos de barbearia">
   <img src="assets/CURSOS%20DE%20BARBEARIA.png" alt="Cursos de barbearia Beni Du Corte" loading="lazy" decoding="async">
