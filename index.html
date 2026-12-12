@@ -99,13 +99,13 @@ main{width:100%;overflow:clip}
    transform:scale(1.08);
    opacity:.95;
  }
- #inicio::before{background-image:url("assets/MENU%20SUPERIOR%20E%20BANNER.png")}
- #servicos::before{background-image:url("assets/NOSSOS%20SERVI%C3%87OS.png")}
- #cursos::before{background-image:url("assets/CURSOS%20DE%20BARBEARIA.png")}
- #galeria::before{background-image:url("assets/Galeria%20de%20Cortes.png")}
- #depoimentos::before{background-image:url("assets/Depoimentos%20e%20Benef%C3%ADcios.png")}
- #contato::before{background-image:url("assets/Fale%20com%20a%20Gente.png")}
- .footer-art::before{background-image:url("assets/Rodap%C3%A9%20com%20a%20Logo.png")}
+ #inicio::before{background-image:url("assets/MENU%20SUPERIOR%20E%20BANNER%20CELULAR.png")}
+ #servicos::before{background-image:url("assets/NOSSOS%20SERVIC%CC%A7OS%20CELULAR.png")}
+ #cursos::before{background-image:url("assets/CURSOS%20DE%20BARBEARIA%20CELULAR.png")}
+ #galeria::before{background-image:url("assets/GALERIA%20DE%20CORTES%20CELULAR.png")}
+ #depoimentos::before{background-image:url("assets/DEPOIMENTOS%20E%20BENEFI%CC%81CIOS%20CELULAR.png")}
+ #contato::before{background-image:url("assets/FALE%20COM%20A%20GENTE%20CELULAR.png")}
+ .footer-art::before{background-image:url("assets/RODAPE%CC%81%20COM%20A%20LOGO%20CELULAR.png")}
  .banner-frame{
    position:relative;
    z-index:1;
@@ -115,7 +115,8 @@ main{width:100%;overflow:clip}
    margin:0 auto;
    line-height:0;
  }
- .banner-frame>img,.art-section>img,.contact-section>img,.footer-art>img{
+ .banner-frame>picture,.art-section>picture,.contact-section>picture,.footer-art>picture{display:block;width:100%;max-width:100%;max-height:78svh;margin:0 auto;line-height:0}
+ .banner-frame>picture img,.art-section>picture img,.contact-section>picture img,.footer-art>picture img{
    position:relative;
    z-index:1;
    display:block!important;
@@ -179,7 +180,7 @@ main{width:100%;overflow:clip}
  <h1 class="sr-only">Beni Du Corte — seu estilo tá na BN</h1>
  <header class="banner" id="inicio" aria-label="Banner principal e menu de navegação da Beni Du Corte">
   <div class="banner-frame">
-  <img src="assets/MENU%20SUPERIOR%20E%20BANNER.png" alt="Beni Du Corte — seu estilo tá na BN. Banner principal com menu de navegação." fetchpriority="high" decoding="async">
+  <picture><source media="(max-width:700px)" srcset="assets/MENU%20SUPERIOR%20E%20BANNER%20CELULAR.png"><img src="assets/MENU%20SUPERIOR%20E%20BANNER.png" alt="Beni Du Corte — seu estilo tá na BN. Banner principal com menu de navegação." fetchpriority="high" decoding="async"></picture>
   <nav class="banner-links" aria-label="Navegação do banner">
    <a class="home" href="#inicio" aria-label="Início"></a>
    <a class="services" href="#servicos" aria-label="Nossos serviços"></a>
@@ -193,18 +194,18 @@ main{width:100%;overflow:clip}
   </div>
  </header>
  <section class="art-section" id="servicos" aria-label="Nossos serviços">
-  <img src="assets/NOSSOS%20SERVI%C3%87OS.png" alt="Nossos serviços da barbearia Beni Du Corte" loading="lazy" decoding="async">
+  <picture><source media="(max-width:700px)" srcset="assets/NOSSOS%20SERVIC%CC%A7OS%20CELULAR.png"><img src="assets/NOSSOS%20SERVI%C3%87OS.png" alt="Nossos serviços da barbearia Beni Du Corte" loading="lazy" decoding="async"></picture>
  </section>
  <section class="art-section linked-art" id="cursos" aria-label="Cursos de barbearia">
-  <img src="assets/CURSOS%20DE%20BARBEARIA.png" alt="Cursos de barbearia Beni Du Corte" loading="lazy" decoding="async">
+  <picture><source media="(max-width:700px)" srcset="assets/CURSOS%20DE%20BARBEARIA%20CELULAR.png"><img src="assets/CURSOS%20DE%20BARBEARIA.png" alt="Cursos de barbearia Beni Du Corte" loading="lazy" decoding="async"></picture>
  <a class="art-hitarea" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Tenho%20interesse%20nos%20cursos%20de%20barbearia.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener noreferrer" aria-label="Saiba mais sobre os cursos de barbearia pelo WhatsApp"></a>
  </section>
  <section class="art-section linked-art" id="galeria" aria-label="Galeria de cortes">
-  <img src="assets/GALERIA%20DE%20CORTES.png" alt="Galeria de cortes realizados na Beni Du Corte. Acesse o Instagram para ver os trabalhos mais recentes." loading="lazy" decoding="async">
+  <picture><source media="(max-width:700px)" srcset="assets/GALERIA%20DE%20CORTES%20CELULAR.png"><img src="assets/GALERIA%20DE%20CORTES.png" alt="Galeria de cortes realizados na Beni Du Corte. Acesse o Instagram para ver os trabalhos mais recentes." loading="lazy" decoding="async"></picture>
   <a class="art-hitarea" href="https://www.instagram.com/beni_du_corte/" target="_blank" rel="noopener noreferrer" aria-label="Ver os cortes e trabalhos recentes no Instagram da Beni Du Corte"></a>
  </section>
  <section class="art-section" id="depoimentos" aria-label="Depoimentos e benefícios">
-  <img src="assets/Depoimentos%20e%20Benef%C3%ADcios.png" alt="Depoimentos de clientes e benefícios da barbearia" loading="lazy" decoding="async">
+  <picture><source media="(max-width:700px)" srcset="assets/DEPOIMENTOS%20E%20BENEFI%CC%81CIOS%20CELULAR.png"><img src="assets/Depoimentos%20e%20Benef%C3%ADcios.png" alt="Depoimentos de clientes e benefícios da barbearia" loading="lazy" decoding="async"></picture>
   <div class="review-page-cta" style="position:relative;z-index:4;width:min(760px,calc(100% - 32px));margin:clamp(18px,3vw,38px) auto 0;padding:22px 18px;text-align:center;line-height:1.5;background:#101010;border:1px solid #393939;border-radius:14px;color:#fff;">
    <h2 style="margin:0 0 8px;font-size:clamp(20px,3vw,28px);">Sua opinião faz parte da nossa história</h2>
    <p style="margin:0 0 16px;color:#c8c8c8;font-size:14px;">Conte como foi sua experiência na Beni Du Corte e ajude outras pessoas a conhecer nosso trabalho.</p>
@@ -212,14 +213,14 @@ main{width:100%;overflow:clip}
   </div>
  </section>
  <section class="contact-section" id="contato" aria-label="Fale com a gente">
-  <img src="assets/Fale%20com%20a%20Gente.png" alt="Entre em contato com a Beni Du Corte" loading="lazy" decoding="async">
+  <picture><source media="(max-width:700px)" srcset="assets/FALE%20COM%20A%20GENTE%20CELULAR.png"><img src="assets/Fale%20com%20a%20Gente.png" alt="Entre em contato com a Beni Du Corte" loading="lazy" decoding="async"></picture>
   <div class="contact-links" aria-label="Links de contato">
    <a class="phone" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer" aria-label="Chamar Beni Du Corte no WhatsApp pelo número 65 99236-0041"></a>
    <a class="instagram" href="https://www.instagram.com/beni_du_corte/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram @beni_du_corte"></a>
   </div>
 </section>
  <footer class="art-section footer-art" aria-label="Rodapé">
-  <img src="assets/Rodap%C3%A9%20com%20a%20Logo.png" alt="Beni Du Corte — logo e rodapé" loading="lazy" decoding="async">
+  <picture><source media="(max-width:700px)" srcset="assets/RODAPE%CC%81%20COM%20A%20LOGO%20CELULAR.png"><img src="assets/Rodap%C3%A9%20com%20a%20Logo.png" alt="Beni Du Corte — logo e rodapé" loading="lazy" decoding="async"></picture>
   <a class="back-top" href="#inicio" aria-label="Voltar ao início da página" title="Voltar ao início"></a>
  </footer>
 </main>
