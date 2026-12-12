@@ -56,9 +56,9 @@ button,input,textarea{font:inherit}
 <button class="star" type="button" data-rating="2" aria-label="2 estrelas" aria-pressed="false">★</button>
 <button class="star" type="button" data-rating="3" aria-label="3 estrelas" aria-pressed="false">★</button>
 <button class="star" type="button" data-rating="4" aria-label="4 estrelas" aria-pressed="false">★</button>
-<button class="star" type="button" data-rating="5" aria-label="5 estrelas" aria-pressed="true">★</button>
+<button class="star" type="button" data-rating="5" aria-label="5 estrelas" aria-pressed="false">★</button>
 </div>
-<input type="hidden" name="nota" id="rating-value" value="5">
+<input type="hidden" name="nota" id="rating-value" value="0">
 <label class="form-label" for="review-message">Escreva seu depoimento</label>
 <textarea class="field message" id="review-message" name="mensagem" minlength="8" maxlength="600" required placeholder="Escreva seu depoimento aqui..."></textarea>
 <button class="submit" type="submit"><span aria-hidden="true">➤</span> ENVIAR DEPOIMENTO</button>
@@ -89,12 +89,12 @@ button,input,textarea{font:inherit}
   }catch{$("reviews").innerHTML='<p class="status">Não foi possível carregar os depoimentos agora.</p>';}
  }
  $("review-form").addEventListener("submit",async event=>{
-  event.preventDefault();const form=event.currentTarget;const button=form.querySelector(".submit");button.disabled=true;say("Enviando seu depoimento...");
+  event.preventDefault();const form=event.currentTarget;const rating=Number($("rating-value").value);if(!Number.isInteger(rating)||rating<1||rating>5){say("Selecione uma avaliação de 1 a 5 estrelas antes de enviar.",true);$("rating-stars").querySelector("button").focus();return;}const button=form.querySelector(".submit");button.disabled=true;say("Enviando seu depoimento...");
   const values=Object.fromEntries(new FormData(form));values.nota=Number(values.nota);
   try{
    const response=await fetch("/api/depoimentos",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(values)});
    const data=await response.json();if(!response.ok)throw new Error(data.error||"Não foi possível enviar seu depoimento.");
-   form.reset();$("rating-value").value="5";$("rating-stars").querySelectorAll("button").forEach(item=>item.setAttribute("aria-pressed",String(Number(item.dataset.rating)<=5)));
+   form.reset();$("rating-value").value="0";$("rating-stars").querySelectorAll("button").forEach(item=>item.setAttribute("aria-pressed","false"));
    say(data.message||"Depoimento enviado para aprovação. Obrigado pela avaliação!");
   }catch(error){say(error.message,true);}finally{button.disabled=false;}
  });
