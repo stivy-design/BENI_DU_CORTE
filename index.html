@@ -64,110 +64,33 @@ main{width:100%;overflow:clip}
 .back-top{position:absolute;right:1.5%;top:22%;width:6%;height:58%;display:block;z-index:2}
 /* Mobile profissional: um banner completo por tela, sem grandes áreas pretas */
 @media(max-width:700px){
- html{height:auto;scroll-padding-top:0;scroll-snap-type:y mandatory;scroll-behavior:smooth}
- body{min-width:320px;overflow-x:hidden;background:#050505}
+ html{scroll-padding-top:68px;scroll-behavior:smooth;scroll-snap-type:none}
+ body{min-width:320px;overflow-x:hidden;background:#050505;padding-bottom:72px}
  main{width:100%;overflow:visible}
- .banner,.art-section,.contact-section,.footer-art{
-   position:relative;
-   display:grid;
-   place-items:center;
-   isolation:isolate;
-   width:100%;
-   height:100svh;
-   min-height:100svh;
-   max-width:none;
-   margin:0;
-   padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
-   box-sizing:border-box;
-   overflow:hidden;
-   line-height:0;
-   background:#080808;
-   scroll-snap-align:start;
-   scroll-snap-stop:always;
-   scroll-margin:0;
- }
- /* A arte original continua inteira; a mesma imagem desfocada preenche o fundo */
- .banner::before,.art-section::before,.contact-section::before,.footer-art::before{
-   content:"";
-   position:absolute;
-   z-index:-1;
-   inset:-28px;
-   background-position:center;
-   background-size:cover;
-   background-repeat:no-repeat;
-   filter:blur(22px) brightness(.34) saturate(.72);
-   transform:scale(1.08);
-   opacity:.95;
- }
- #inicio::before{background-image:url("assets/MENU%20SUPERIOR%20E%20BANNER%20CELULAR.png")}
- #servicos::before{background-image:url("assets/NOSSOS%20SERVIC%CC%A7OS%20CELULAR.png")}
- #cursos::before{background-image:url("assets/CURSOS%20DE%20BARBEARIA%20CELULAR.png")}
- #galeria::before{background-image:url("assets/GALERIA%20DE%20CORTES%20CELULAR.png")}
- #depoimentos::before{background-image:url("assets/DEPOIMENTOS%20E%20BENEFI%CC%81CIOS%20CELULAR.png")}
- #contato::before{background-image:url("assets/FALE%20COM%20A%20GENTE%20CELULAR.png")}
- .footer-art::before{background-image:url("assets/RODAPE%CC%81%20COM%20A%20LOGO%20CELULAR.png")}
- .banner-frame{
-   position:relative;
-   z-index:1;
-   width:100%;
-   max-width:100%;
-   max-height:78svh;
-   margin:0 auto;
-   line-height:0;
- }
- .banner-frame>picture,.art-section>picture,.contact-section>picture,.footer-art>picture{display:block;width:100%;max-width:100%;max-height:78svh;margin:0 auto;line-height:0}
- .banner-frame>picture img,.art-section>picture img,.contact-section>picture img,.footer-art>picture img{
-   position:relative;
-   z-index:1;
-   display:block!important;
-   width:100%;
-   height:auto;
-   max-width:100%;
-   max-height:78svh;
-   margin:0 auto;
-   object-fit:contain;
-   object-position:center;
- }
- .banner-links{display:block;top:0;left:0;right:0;height:16%;z-index:5}
- .banner-links .home{left:7%;width:27%}
- .banner-links .services{left:34%;width:12%}
- .banner-links .gallery{left:46%;width:11%}
- .banner-links .courses{left:57%;width:12%}
- .banner-links .reviews{left:69%;width:13%}
- .banner-links .contact{left:82%;width:9%}
- .banner-links .booking{left:91%;width:9%}
- .banner-booking-cta{left:10%;top:73%;width:30%;height:12%;z-index:6}
- .art-hitarea{inset:0;z-index:3;touch-action:manipulation}
- .contact-links{display:block;z-index:3}
- .contact-links .phone{left:45.5%;top:22%;width:22%;height:42%}
- .contact-links .instagram{left:77.5%;top:40%;width:12.5%;height:30%}
- .back-top{right:1.5%;top:22%;width:8%;height:58%;z-index:4}
- #depoimentos{
-   grid-template-rows:minmax(0,1fr) auto;
-   align-content:center;
-   gap:clamp(8px,2vh,16px);
-   padding:clamp(12px,3vh,24px) 0;
- }
- #depoimentos>img{
-   width:100%;
-   height:auto;
-   max-height:58svh;
-   object-fit:contain;
- }
- #depoimentos .review-page-cta{
-   position:relative!important;
-   z-index:2!important;
-   width:min(760px,calc(100% - 24px))!important;
-   max-height:25svh;
-   overflow:auto;
-   margin:0 auto!important;
-   padding:clamp(10px,2vh,16px) 13px!important;
-   background:rgba(12,12,12,.94)!important;
- }
- #depoimentos .review-page-cta h2{font-size:clamp(16px,4.6vw,20px)!important;line-height:1.2}
- #depoimentos .review-page-cta p{font-size:12px!important;line-height:1.35;margin-bottom:10px!important}
- #depoimentos .review-page-cta a{min-height:40px}
+ .banner,.art-section,.contact-section,.footer-art{display:block;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;overflow:visible;line-height:0;background:#050505;scroll-snap-align:none;scroll-snap-stop:normal}
+ .banner::before,.art-section::before,.contact-section::before,.footer-art::before{content:none}
+ .banner-frame,.banner>picture,.art-section>picture,.contact-section>picture,.footer-art>picture{display:block;width:100%;max-width:none;max-height:none;margin:0;line-height:0}
+ .banner-frame>picture img,.art-section>picture img,.contact-section>picture img,.footer-art>picture img{display:block!important;position:static;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;object-position:center;margin:0}
+ .banner-links,.banner-booking-cta,.art-hitarea,.contact-links{display:none}
+ #depoimentos{display:block;padding:0}
+ #depoimentos .review-page-cta{position:relative!important;display:block!important;width:calc(100% - 28px)!important;max-height:none;overflow:visible;margin:16px auto 22px!important;padding:20px 16px!important;background:linear-gradient(145deg,#151515,#080808)!important;border:1px solid #b99a4c!important;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.45);text-align:center;line-height:1.5}
+ #depoimentos .review-page-cta h2{font-size:20px!important;line-height:1.25}
+ #depoimentos .review-page-cta p{font-size:14px!important;line-height:1.5;margin:8px 0 16px!important}
+ #depoimentos .review-page-cta a{min-height:48px;width:100%;padding:0 16px}
+ .mobile-actions{display:grid;grid-template-columns:1fr;gap:10px;padding:0 14px 22px;background:#050505}
+ .mobile-actions a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:12px 16px;border:1px solid #a98b43;border-radius:10px;background:linear-gradient(135deg,#f0d58b,#c3912e);color:#080808;font-size:14px;font-weight:800;letter-spacing:.035em;text-align:center}
+ .mobile-actions a.secondary{background:#111;color:#fff;border-color:#555}
+ .mobile-contact-details{display:grid;gap:10px;padding:18px 14px 24px;background:#080808}
+ .mobile-contact-details a,.mobile-contact-details p{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0;padding:12px;border:1px solid #444;border-radius:10px;color:#fff;font-size:14px;font-weight:700;text-align:center}
+ .mobile-contact-details a.primary{background:linear-gradient(135deg,#f0d58b,#c3912e);color:#080808;border-color:#d9b65c}
+ .mobile-contact-details p{font-weight:500;line-height:1.45}
+ .mobile-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:7px 4px calc(7px + env(safe-area-inset-bottom,0px));background:rgba(5,5,5,.97);border-top:1px solid #555;box-shadow:0 -8px 24px rgba(0,0,0,.45);backdrop-filter:blur(12px)}
+ .mobile-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:48px;padding:4px 1px;color:#eee;font-size:9px;font-weight:700;line-height:1.1;text-align:center}
+ .mobile-nav a span:first-child{font-size:17px;line-height:1}
+ .mobile-nav a.mobile-book{color:#f1d28a}
+ .back-top{right:12px;top:12px;width:42px;height:42px;z-index:3}
 }
+@media(min-width:701px){.mobile-nav,.mobile-actions,.mobile-contact-details{display:none!important}}
 @media(hover:hover){.banner-links a:hover,.contact-links a:hover,.art-hitarea:hover,.back-top:hover{background:rgba(255,255,255,.055);filter:brightness(1.08)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;transform:none!important;opacity:1!important}}
 
@@ -199,10 +122,12 @@ main{width:100%;overflow:clip}
  <section class="art-section linked-art" id="cursos" aria-label="Cursos de barbearia">
   <picture><source media="(max-width:700px)" srcset="assets/CURSOS%20DE%20BARBEARIA%20CELULAR.png"><img src="assets/CURSOS%20DE%20BARBEARIA.png" alt="Cursos de barbearia Beni Du Corte" loading="lazy" decoding="async"></picture>
  <a class="art-hitarea" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Tenho%20interesse%20nos%20cursos%20de%20barbearia.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener noreferrer" aria-label="Saiba mais sobre os cursos de barbearia pelo WhatsApp"></a>
+ <div class="mobile-actions"><a href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Tenho%20interesse%20nos%20cursos%20de%20barbearia.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener noreferrer">QUERO INFORMAÇÕES SOBRE OS CURSOS</a></div>
  </section>
  <section class="art-section linked-art" id="galeria" aria-label="Galeria de cortes">
   <picture><source media="(max-width:700px)" srcset="assets/GALERIA%20DE%20CORTES%20CELULAR.png"><img src="assets/GALERIA%20DE%20CORTES.png" alt="Galeria de cortes realizados na Beni Du Corte. Acesse o Instagram para ver os trabalhos mais recentes." loading="lazy" decoding="async"></picture>
   <a class="art-hitarea" href="https://www.instagram.com/beni_du_corte/" target="_blank" rel="noopener noreferrer" aria-label="Ver os cortes e trabalhos recentes no Instagram da Beni Du Corte"></a>
+ <div class="mobile-actions"><a class="secondary" href="https://www.instagram.com/beni_du_corte/" target="_blank" rel="noopener noreferrer">VER MAIS CORTES NO INSTAGRAM</a></div>
  </section>
  <section class="art-section" id="depoimentos" aria-label="Depoimentos e benefícios">
   <picture><source media="(max-width:700px)" srcset="assets/DEPOIMENTOS%20E%20BENEFI%CC%81CIOS%20CELULAR.png"><img src="assets/Depoimentos%20e%20Benef%C3%ADcios.png" alt="Depoimentos de clientes e benefícios da barbearia" loading="lazy" decoding="async"></picture>
@@ -218,11 +143,17 @@ main{width:100%;overflow:clip}
    <a class="phone" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer" aria-label="Chamar Beni Du Corte no WhatsApp pelo número 65 99236-0041"></a>
    <a class="instagram" href="https://www.instagram.com/beni_du_corte/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram @beni_du_corte"></a>
   </div>
+<div class="mobile-contact-details">
+<a class="primary" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer">CHAMAR NO WHATSAPP · (65) 99236-0041</a>
+<a href="https://www.instagram.com/beni_du_corte/" target="_blank" rel="noopener noreferrer">INSTAGRAM · @beni_du_corte</a>
+<p>Rua Prof. Teotonio, 74 · Atendimento de SEG A SÁB</p></div>
 </section>
  <footer class="art-section footer-art" aria-label="Rodapé">
   <picture><source media="(max-width:700px)" srcset="assets/RODAPE%CC%81%20COM%20A%20LOGO%20CELULAR.png"><img src="assets/Rodap%C3%A9%20com%20a%20Logo.png" alt="Beni Du Corte — logo e rodapé" loading="lazy" decoding="async"></picture>
   <a class="back-top" href="#inicio" aria-label="Voltar ao início da página" title="Voltar ao início"></a>
  </footer>
+<nav class="mobile-nav" aria-label="Menu para celular">
+<a href="#inicio"><span>⌂</span><span>Início</span></a><a href="#servicos"><span>✂</span><span>Serviços</span></a><a href="#galeria"><span>▣</span><span>Galeria</span></a><a href="#cursos"><span>▤</span><span>Cursos</span></a><a href="#depoimentos"><span>★</span><span>Avaliações</span></a><a class="mobile-book" href="https://wa.me/5565992360041?text=Ol%C3%A1%2C%20Beni!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer"><span>◉</span><span>Agendar</span></a></nav>
 </main>
 <script>
 (() => {
